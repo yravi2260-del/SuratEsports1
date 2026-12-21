@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OBS Overlay — /overlay/match-info</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'dark-primary': '#DDB7FF',
+        'dark-on-primary': '#490080',
+        'dark-primary-container': '#B76DFF',
+        'dark-on-primary-container': '#260046',
+        'dark-secondary': '#7BD0FF',
+        'dark-on-secondary': '#00354A',
+        'dark-secondary-container': '#00A6E0',
+        'dark-on-secondary-container': '#00374D',
+        'dark-tertiary': '#FFB783',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#D97722',
+        'dark-on-tertiary-container': '#291000',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111318',
+        'dark-on-background': '#E2E2E9',
+        'dark-surface': '#111318',
+        'dark-surface-dim': '#111318',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#282A2F',
+        'dark-surface-container-highest': '#33353A',
+        'dark-on-surface': '#E2E2E9',
+        'dark-surface-variant': '#4D4354',
+        'dark-on-surface-variant': '#CFC2D6',
+        'dark-outline': '#988D9F',
+        'dark-outline-variant': '#4D4354',
+        'dark-inverse-surface': '#E2E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#842BD2',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Titillium Web"', 'sans-serif'],
+        'headline': ['"Titillium Web"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"Titillium Web"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { background: transparent !important; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="text-dark-on-surface font-body min-h-[1024px] p-gutter-md flex items-start justify-center pointer-events-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top-Center Broadcast Match Info HUD -->
+  <header aria-label="Match Information Overlay" class="bg-dark-surface-container-lowest/90 backdrop-blur-md border border-dark-outline-variant rounded-md px-gutter-lg py-gutter-sm flex flex-wrap items-center gap-gutter-lg">
+    <div class="flex items-center gap-gutter-sm">
+      <span class="w-2.5 h-2.5 rounded-full bg-dark-primary"></span>
+      <span class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">SURAT NIGHT CUP S4</span>
+    </div>
+
+    <div class="h-5 w-px bg-dark-outline-variant"></div>
+
+    <div class="flex items-center gap-gutter-md font-mono text-mono-sm">
+      <div>
+        <span class="text-dark-outline mr-1">STAGE</span>
+        <span class="text-dark-secondary">QUALIFIERS • GROUP A</span>
+      </div>
+      <div>
+        <span class="text-dark-outline mr-1">MATCH</span>
+        <span class="text-dark-on-surface tabular-nums">02 / 03</span>
+      </div>
+      <div>
+        <span class="text-dark-outline mr-1">MAP</span>
+        <span class="text-dark-tertiary">BERMUDA</span>
+      </div>
+      <div>
+        <span class="text-dark-outline mr-1">SLOT</span>
+        <span class="text-dark-on-surface tabular-nums">9:00 PM IST</span>
+      </div>
+    </div>
+  </header>
+
+
+
+</body></html>

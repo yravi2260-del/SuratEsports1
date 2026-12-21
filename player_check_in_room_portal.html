@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Player Check-In &amp; Room Portal — Surat Esports Arena</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'dark-primary': '#DDB7FF',
+        'dark-on-primary': '#490080',
+        'dark-primary-container': '#B76DFF',
+        'dark-on-primary-container': '#260046',
+        'dark-secondary': '#7BD0FF',
+        'dark-on-secondary': '#00354A',
+        'dark-secondary-container': '#00A6E0',
+        'dark-on-secondary-container': '#00374D',
+        'dark-tertiary': '#FFB783',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#D97722',
+        'dark-on-tertiary-container': '#291000',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111318',
+        'dark-on-background': '#E2E2E9',
+        'dark-surface': '#111318',
+        'dark-surface-dim': '#111318',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#282A2F',
+        'dark-surface-container-highest': '#33353A',
+        'dark-on-surface': '#E2E2E9',
+        'dark-surface-variant': '#4D4354',
+        'dark-on-surface-variant': '#CFC2D6',
+        'dark-outline': '#988D9F',
+        'dark-outline-variant': '#4D4354',
+        'dark-inverse-surface': '#E2E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#842BD2',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Titillium Web"', 'sans-serif'],
+        'headline': ['"Titillium Web"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"Titillium Web"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-[1024px] flex flex-col pb-20 md:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Glassmorphic Header (Shared Shell) -->
+  <header class="sticky top-0 z-40 bg-dark-surface/90 backdrop-blur-md border-b border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../home/SuratEsportsArenaHome.html" class="flex items-center gap-gutter-sm rounded">
+        <div class="w-9 h-9 rounded bg-dark-primary/15 border border-dark-primary/40 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-dark-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+            <path d="M12 7L16 12L12 17L8 12L12 7Z" fill="currentColor"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-label-lg text-dark-on-surface tracking-wide leading-none" data-design-text-token="label-lg">SURAT ESPORTS ARENA</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant leading-none mt-1" data-design-text-token="body-sm">Surat, Gujarat • IST</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="../home/SuratEsportsArenaHome.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">Home</a>
+        <a href="../tournaments/TournamentListing.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">Tournaments</a>
+        <a href="../registration/PlayerRegistration.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">Register</a>
+        <a href="PlayerCheckIn.html" class="font-label text-label-lg text-dark-primary border-b-2 border-dark-primary py-1" data-design-text-token="label-lg">Check-In</a>
+        <a href="../admin/AdminDashboard.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-secondary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Admin Console</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../registration/PlayerRegistration.html" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-10 rounded bg-dark-primary text-dark-on-primary font-label text-label-md hover:bg-dark-primary-container focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span data-design-text-token="label-md">Register Squad</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+    <div>
+      <h1 class="font-headline text-display-md-mobile md:text-display-md text-dark-on-surface" data-design-text-token="display-md">Player Check-In &amp; Room Portal</h1>
+      <p class="font-body text-body-md text-dark-on-surface-variant mt-1" data-design-text-token="body-md">Enter your Registration ID to confirm match check-in and unlock your private Free Fire Room ID &amp; Password 15 minutes before start.</p>
+    </div>
+
+    <!-- Lookup Card -->
+    <section class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-end">
+        <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Registration ID *</span>
+          <input id="lookup-reg-id" type="text" value="SEA-FF-0490" placeholder="e.g. SEA-FF-0490" class="w-full px-gutter-md py-gutter-sm min-h-10 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md uppercase focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+        </label>
+        <button type="button" onclick="lookupSquad()" class="w-full px-gutter-lg py-gutter-sm min-h-10 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary-container focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          Check Status
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs border-t border-dark-outline-variant">
+        <span class="font-label text-label-sm text-dark-on-surface-variant">Quick Test IDs:</span>
+        <button type="button" onclick="quickLookup(&#39;SEA-FF-0490&#39;)" class="px-gutter-sm py-1 rounded bg-success/15 text-success font-mono text-mono-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">SEA-FF-0490 (Approved)</button>
+        <button type="button" onclick="quickLookup(&#39;SEA-FF-0488&#39;)" class="px-gutter-sm py-1 rounded bg-warning/15 text-warning font-mono text-mono-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">SEA-FF-0488 (Pending UTR)</button>
+        <button type="button" onclick="quickLookup(&#39;SEA-FF-0491&#39;)" class="px-gutter-sm py-1 rounded bg-dark-surface-container-high text-dark-on-surface-variant font-mono text-mono-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">SEA-FF-0491 (Waitlisted)</button>
+      </div>
+    </section>
+
+    <!-- Result Panel -->
+    <section id="portal-result" class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-start justify-between gap-gutter-md border-b border-dark-outline-variant pb-gutter-md">
+        <div>
+          <span id="res-reg-id" class="font-mono text-mono-sm text-dark-primary tabular-nums">SEA-FF-0490</span>
+          <h2 id="res-team-name" class="font-headline text-headline-lg text-dark-on-surface mt-1">Adajan Apex</h2>
+          <p id="res-captain" class="font-body text-body-md text-dark-on-surface-variant">Captain: Rohan • UID: 5541209876</p>
+        </div>
+        <span id="res-status-badge" class="px-gutter-md py-1 rounded-full bg-success/20 text-success font-label text-label-md">Approved</span>
+      </div>
+
+      <!-- Approved + Check-In Flow -->
+      <div id="state-approved" class="flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md">
+            <span class="font-label text-label-sm text-dark-outline block">ASSIGNED GROUP &amp; SLOT</span>
+            <span id="res-group-slot" class="font-headline text-headline-sm text-dark-secondary tabular-nums">Group A • Slot #07</span>
+          </div>
+          <div class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md">
+            <span class="font-label text-label-sm text-dark-outline block">MATCH &amp; MAP</span>
+            <span id="res-match-map" class="font-headline text-headline-sm text-dark-on-surface">Bermuda • Match #1</span>
+          </div>
+          <div class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md">
+            <span class="font-label text-label-sm text-dark-outline block">START TIME (IST)</span>
+            <span id="res-match-time" class="font-mono text-headline-sm text-dark-tertiary tabular-nums">9:00 PM IST</span>
+          </div>
+        </div>
+
+        <!-- Check-In CTA (Before Check-In) -->
+        <div id="checkin-prompt" class="bg-dark-surface-container-low border border-dark-primary/40 rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h3 class="font-headline text-headline-sm text-dark-on-surface">Step 1: Confirm Your Squad Is Online</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Check-in locks your slot and reveals the private Free Fire Room ID &amp; Password.</p>
+          </div>
+          <button type="button" onclick="confirmCheckIn()" class="px-gutter-lg py-gutter-sm min-h-10 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary-container focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            Confirm Match Check-In
+          </button>
+        </div>
+
+        <!-- Room Credentials (Unlocked After Check-In) -->
+        <div id="room-unlocked" hidden class="bg-dark-surface-container-lowest border border-success/50 rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs text-success">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock_open</span>
+              <span class="font-headline text-headline-sm">Checked In • Private Room Credentials Unlocked</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-secondary tabular-nums">Lobby Opens in 14m 22s</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div>
+                <span class="font-label text-label-sm text-dark-outline block">CUSTOM ROOM ID</span>
+                <span id="portal-room-id" class="font-mono text-headline-md text-dark-on-surface tabular-nums">8492014</span>
+              </div>
+              <button type="button" id="copy-room-id-btn" onclick="copyText(&#39;8492014&#39;, &#39;copy-room-id-btn&#39;)" class="px-gutter-md py-gutter-xs min-h-10 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md hover:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">Copy ID</button>
+            </div>
+
+            <div class="p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div>
+                <span class="font-label text-label-sm text-dark-outline block">ROOM PASSWORD</span>
+                <span id="portal-room-pass" class="font-mono text-headline-md text-dark-primary">SEA2026</span>
+              </div>
+              <button type="button" id="copy-room-pass-btn" onclick="copyText(&#39;SEA2026&#39;, &#39;copy-room-pass-btn&#39;)" class="px-gutter-md py-gutter-xs min-h-10 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md hover:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">Copy Pass</button>
+            </div>
+          </div>
+
+          <p class="font-body text-body-sm text-dark-on-surface-variant">Open Free Fire → Custom Room → Paste Room ID &amp; Password. Join Slot #07 at least 10 minutes before match start. Never share credentials outside your squad.</p>
+        </div>
+      </div>
+
+      <!-- Pending / Waitlisted State (Room Locked) -->
+      <div id="state-locked" hidden class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs text-warning">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+          <span id="locked-title" class="font-headline text-headline-sm">Room Credentials Locked</span>
+        </div>
+        <p id="locked-desc" class="font-body text-body-md text-dark-on-surface-variant">Your registration is awaiting UPI UTR / UID verification by Organizers Ravikumar &amp; Chandu.</p>
+        <div class="pt-gutter-xs">
+          <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-10 rounded bg-success text-on-success font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+            <span>Contact Organizers on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Mobile Bottom Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-dark-surface-container/95 backdrop-blur-md border-t border-dark-outline-variant grid grid-cols-4 h-16">
+    <a href="../home/SuratEsportsArenaHome.html" class="flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+      <span class="font-label text-label-sm">Home</span>
+    </a>
+    <a href="../tournaments/TournamentListing.html" class="flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emoji_events</span>
+      <span class="font-label text-label-sm">Events</span>
+    </a>
+    <a href="PlayerCheckIn.html" class="flex flex-col items-center justify-center gap-1 text-dark-primary">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+      <span class="font-label text-label-sm">Check-In</span>
+    </a>
+    <a href="../admin/AdminDashboard.html" class="flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+      <span class="font-label text-label-sm">Admin</span>
+    </a>
+  </nav>
+
+  <script>
+    const squadRecords = {
+      'SEA-FF-0490': {
+        team: 'Adajan Apex',
+        captain: 'Captain: Rohan • UID: 5541209876',
+        status: 'Approved',
+        groupSlot: 'Group A • Slot #07',
+        matchMap: 'Bermuda • Match #1',
+        time: '9:00 PM IST'
+      },
+      'SEA-FF-0488': {
+        team: 'Surat Strikers',
+        captain: 'Captain: Aarav • UID: 2489103456',
+        status: 'Pending Verification',
+        reason: 'Your ₹100 UPI UTR (432910847512) and Free Fire UIDs are currently being verified by Organizers Ravikumar & Chandu.'
+      },
+      'SEA-FF-0491': {
+        team: 'Vesu Vipers',
+        captain: 'Captain: Meet • UID: 7782341902',
+        status: 'Waitlisted',
+        reason: 'Your squad is on the standby waitlist. You will receive a WhatsApp alert if a Group A–D slot opens.'
+      }
+    };
+
+    function quickLookup(id) {
+      document.getElementById('lookup-reg-id').value = id;
+      lookupSquad();
+    }
+
+    function lookupSquad() {
+      const id = document.getElementById('lookup-reg-id').value.trim().toUpperCase();
+      const rec = squadRecords[id] || squadRecords['SEA-FF-0490'];
+
+      document.getElementById('res-reg-id').textContent = squadRecords[id] ? id : 'SEA-FF-0490';
+      document.getElementById('res-team-name').textContent = rec.team;
+      document.getElementById('res-captain').textContent = rec.captain;
+
+      const badge = document.getElementById('res-status-badge');
+      const approvedPanel = document.getElementById('state-approved');
+      const lockedPanel = document.getElementById('state-locked');
+
+      if (rec.status === 'Approved') {
+        badge.textContent = 'Approved';
+        badge.className = 'px-gutter-md py-1 rounded-full bg-success/20 text-success font-label text-label-md';
+        approvedPanel.hidden = false;
+        lockedPanel.hidden = true;
+        document.getElementById('res-group-slot').textContent = rec.groupSlot;
+        document.getElementById('res-match-map').textContent = rec.matchMap;
+        document.getElementById('res-match-time').textContent = rec.time;
+        document.getElementById('checkin-prompt').hidden = false;
+        document.getElementById('room-unlocked').hidden = true;
+      } else {
+        badge.textContent = rec.status;
+        badge.className = 'px-gutter-md py-1 rounded-full bg-warning/20 text-warning font-label text-label-md';
+        approvedPanel.hidden = true;
+        lockedPanel.hidden = false;
+        document.getElementById('locked-title').textContent = `Room Credentials Locked (${rec.status})`;
+        document.getElementById('locked-desc').textContent = rec.reason;
+      }
+    }
+
+    function confirmCheckIn() {
+      document.getElementById('checkin-prompt').hidden = true;
+      document.getElementById('room-unlocked').hidden = false;
+      const badge = document.getElementById('res-status-badge');
+      badge.textContent = 'Checked In';
+      badge.className = 'px-gutter-md py-1 rounded-full bg-dark-secondary/20 text-dark-secondary font-label text-label-md';
+    }
+
+    function copyText(val, btnId) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).catch(() => {});
+      }
+      const btn = document.getElementById(btnId);
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = orig; }, 1800);
+    }
+  </script>
+
+
+</body></html>

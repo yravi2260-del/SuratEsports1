@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Player &amp; Squad Registration (Mobile) — Surat Esports Arena</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'dark-primary': '#DDB7FF',
+        'dark-on-primary': '#490080',
+        'dark-primary-container': '#B76DFF',
+        'dark-on-primary-container': '#260046',
+        'dark-secondary': '#7BD0FF',
+        'dark-on-secondary': '#00354A',
+        'dark-secondary-container': '#00A6E0',
+        'dark-on-secondary-container': '#00374D',
+        'dark-tertiary': '#FFB783',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#D97722',
+        'dark-on-tertiary-container': '#291000',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111318',
+        'dark-on-background': '#E2E2E9',
+        'dark-surface': '#111318',
+        'dark-surface-dim': '#111318',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#282A2F',
+        'dark-surface-container-highest': '#33353A',
+        'dark-on-surface': '#E2E2E9',
+        'dark-surface-variant': '#4D4354',
+        'dark-on-surface-variant': '#CFC2D6',
+        'dark-outline': '#988D9F',
+        'dark-outline-variant': '#4D4354',
+        'dark-inverse-surface': '#E2E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#842BD2',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Titillium Web"', 'sans-serif'],
+        'headline': ['"Titillium Web"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"Titillium Web"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-[884px] flex flex-col pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <header class="sticky top-0 z-40 bg-dark-surface/90 backdrop-blur-md border-b border-dark-outline-variant px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+    <a href="TournamentsMobile.html" class="inline-flex items-center gap-1 text-dark-on-surface-variant font-label text-label-md">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+      <span>Events</span>
+    </a>
+    <span class="font-headline text-label-lg text-dark-on-surface">Squad Registration</span>
+    <span class="font-mono text-mono-sm text-dark-primary">IST</span>
+  </header>
+
+  <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+    <!-- Compact Step Indicator -->
+    <div class="grid grid-cols-4 gap-1.5">
+      <div class="h-1.5 rounded-full bg-dark-primary"></div>
+      <div id="m-bar-2" class="h-1.5 rounded-full bg-dark-surface-container-high"></div>
+      <div id="m-bar-3" class="h-1.5 rounded-full bg-dark-surface-container-high"></div>
+      <div id="m-bar-4" class="h-1.5 rounded-full bg-dark-surface-container-high"></div>
+    </div>
+
+    <!-- Error Banner -->
+    <div id="m-reg-error" role="alert" hidden class="bg-dark-error/15 border border-dark-error rounded-md p-gutter-sm text-dark-error font-body text-body-sm flex items-center gap-gutter-xs">
+      <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">error</span>
+      <span id="m-reg-error-text">Please complete required fields.</span>
+    </div>
+
+    <div id="m-form-card" class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+      <h1 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Squad Registration</h1>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-dark-on-surface">Tournament</span>
+        <select id="m-reg-tournament" onchange="syncMobileUpi()" class="w-full px-gutter-md py-gutter-sm min-h-10 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface text-body-md focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <option>Surat Night Cup — Season 4 (Free Entry)</option>
+          <option>Diamond Clash 4v4 Qualifiers (₹100 Entry)</option>
+          <option>Tapi Duo Rush Night (₹50 Entry)</option>
+        </select>
+      </label>
+
+      <div class="grid grid-cols-3 gap-gutter-xs">
+        <button type="button" id="m-fmt-Solo" onclick="setMobileFormat(&#39;Solo&#39;)" class="py-gutter-sm rounded border border-dark-outline-variant bg-dark-surface-container-low font-label text-label-md text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">Solo</button>
+        <button type="button" id="m-fmt-Duo" onclick="setMobileFormat(&#39;Duo&#39;)" class="py-gutter-sm rounded border border-dark-outline-variant bg-dark-surface-container-low font-label text-label-md text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">Duo</button>
+        <button type="button" id="m-fmt-Squad" onclick="setMobileFormat(&#39;Squad&#39;)" class="py-gutter-sm rounded border border-dark-primary bg-dark-surface-container-high font-label text-label-md text-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">Squad</button>
+      </div>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-dark-on-surface">Captain IGN *</span>
+        <input id="m-ign" type="text" placeholder="e.g. SEA_AaravOP" class="w-full px-gutter-md py-gutter-sm min-h-10 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface text-body-md focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+      </label>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-dark-on-surface">Free Fire UID *</span>
+        <input id="m-uid" type="text" inputmode="numeric" placeholder="8–12 digit UID" class="w-full px-gutter-md py-gutter-sm min-h-10 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+      </label>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-dark-on-surface">WhatsApp Number *</span>
+        <input id="m-wa" type="tel" inputmode="numeric" placeholder="+91 98765 43210" class="w-full px-gutter-md py-gutter-sm min-h-10 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+      </label>
+
+      <!-- Direct UPI Payment Card -->
+      <div class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <span class="font-headline text-headline-sm text-dark-on-surface">Direct UPI Payment</span>
+          <span id="m-upi-badge" class="px-2 py-0.5 rounded bg-dark-secondary/15 text-dark-secondary font-mono text-mono-sm tabular-nums">Free Entry</span>
+        </div>
+        <p id="m-upi-sub" class="font-body text-body-sm text-dark-on-surface-variant">No entry fee required for this tournament.</p>
+
+        <div id="m-upi-paid-body" hidden class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="p-2 rounded bg-dark-on-surface border border-dark-outline-variant shrink-0">
+              <img id="m-upi-qr-img" alt="Organizer UPI QR Code" hidden class="w-20 h-20 object-contain">
+              <svg id="m-upi-qr-svg" class="w-20 h-20" viewBox="0 0 29 29" aria-label="Organizer UPI QR Code">
+                <rect width="29" height="29" fill="#E2E2E9"></rect>
+                <path d="M2 2h7v7H2zM3 3v5h5V3zM4 4h3v3H4zM20 2h7v7h-7zM21 3v5h5V3zM22 4h3v3h-3zM2 20h7v7H2zM3 21v5h5v-5zM4 22h3v3H4zM11 3h2v2h-2zM15 3h3v2h-3zM11 7h4v2h-4zM17 7h2v4h-2zM3 11h4v2H3zM9 11h6v2H9zM19 11h4v2h-4zM25 11h2v4h-2zM5 14h2v4H5zM11 15h4v4h-4zM17 15h6v2h-6zM11 21h2v4h-2zM15 20h4v2h-4zM21 20h4v4h-4zM17 24h2v3h-2zM24 25h3v2h-3z" fill="#111318"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-1 min-w-0 flex-1">
+              <span id="m-upi-payee" class="font-label text-label-sm text-dark-on-surface">SURAT ESPORTS ARENA</span>
+              <span id="m-upi-vpa" class="font-mono text-mono-sm text-dark-primary truncate">suratesports@okaxis</span>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <button type="button" id="m-copy-upi" onclick="copyMobileUpi()" class="px-2.5 py-1 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">Copy ID</button>
+                <a id="m-upi-link" href="upi://pay?pa=suratesports@okaxis&amp;pn=SURAT%20ESPORTS%20ARENA&amp;cu=INR" class="px-2.5 py-1 rounded bg-dark-secondary text-dark-on-secondary font-label text-label-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">Pay UPI</a>
+              </div>
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface">12-Digit UPI UTR / Ref ID *</span>
+            <input id="m-utr" type="text" inputmode="numeric" maxlength="12" placeholder="e.g. 432910847512" class="w-full px-gutter-md py-gutter-sm min-h-10 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md tabular-nums focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          </label>
+        </div>
+      </div>
+
+      <button type="button" onclick="submitMobileReg()" class="w-full text-center py-gutter-sm min-h-10 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary-container focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+        Submit Registration
+      </button>
+    </div>
+
+    <!-- Mobile Success State -->
+    <div id="m-success-card" hidden class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col items-center text-center gap-gutter-md">
+      <div class="w-12 h-12 rounded-full bg-success/20 text-success flex items-center justify-center">
+        <span class="material-symbols-outlined text-[28px]" aria-hidden="true">verified</span>
+      </div>
+      <h2 class="font-headline text-headline-md text-dark-on-surface">Registration Submitted!</h2>
+      <p class="font-body text-body-sm text-dark-on-surface-variant">Organizers Ravikumar &amp; Chandu will verify your UID &amp; payment UTR shortly.</p>
+      <div class="w-full p-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant">
+        <span class="font-label text-label-sm text-dark-outline block">REGISTRATION ID</span>
+        <span id="m-reg-id" class="font-mono text-headline-sm text-dark-primary tabular-nums">SEA-FF-2026-0495</span>
+      </div>
+      <a href="TournamentsMobile.html" class="w-full text-center py-gutter-sm min-h-10 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md flex items-center justify-center">Back to Events</a>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Mobile Bottom Navigation" class="fixed bottom-0 inset-x-0 z-40 bg-dark-surface-container/95 backdrop-blur-md border-t border-dark-outline-variant grid grid-cols-4 h-16">
+    <a href="HomeMobile.html" class="flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+      <span class="font-label text-label-sm">Home</span>
+    </a>
+    <a href="TournamentsMobile.html" class="flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emoji_events</span>
+      <span class="font-label text-label-sm">Events</span>
+    </a>
+    <a href="RegistrationMobile.html" class="flex flex-col items-center justify-center gap-1 text-dark-primary">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">how_to_reg</span>
+      <span class="font-label text-label-sm">Register</span>
+    </a>
+    <a href="../admin/AdminDashboard.html" class="flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+      <span class="font-label text-label-sm">Admin</span>
+    </a>
+  </nav>
+
+  <script>
+    let mIsPaid = false;
+
+    function setMobileFormat(fmt) {
+      ['Solo', 'Duo', 'Squad'].forEach(f => {
+        const btn = document.getElementById('m-fmt-' + f);
+        if (f === fmt) {
+          btn.className = 'py-gutter-sm rounded border border-dark-primary bg-dark-surface-container-high font-label text-label-md text-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary';
+        } else {
+          btn.className = 'py-gutter-sm rounded border border-dark-outline-variant bg-dark-surface-container-low font-label text-label-md text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary';
+        }
+      });
+    }
+
+    function syncMobileUpi() {
+      let cfg = { enabled: true, vpa: 'suratesports@okaxis', payee: 'SURAT ESPORTS ARENA', note: 'SEA Tournament Entry Fee', qrDataUrl: '' };
+      try {
+        const raw = localStorage.getItem('sea_upi_settings');
+        if (raw) cfg = Object.assign(cfg, JSON.parse(raw));
+      } catch (err) {
+        // Ignore storage errors in sandboxed iframes
+      }
+
+      const t = document.getElementById('m-reg-tournament').value;
+      const feeMatch = t.match(/₹\s*(\d+)/);
+      mIsPaid = Boolean(feeMatch) && cfg.enabled !== false;
+
+      const body = document.getElementById('m-upi-paid-body');
+      const badge = document.getElementById('m-upi-badge');
+      const sub = document.getElementById('m-upi-sub');
+
+      if (!mIsPaid) {
+        body.hidden = true;
+        badge.textContent = 'Free Entry';
+        sub.textContent = 'No entry fee required for this tournament.';
+        return;
+      }
+
+      body.hidden = false;
+      const amount = feeMatch[1];
+      badge.textContent = `₹${amount} • 0% Fee`;
+      sub.textContent = 'Scan QR or tap Pay UPI, then enter your 12-digit UTR number.';
+
+      document.getElementById('m-upi-vpa').textContent = cfg.vpa;
+      document.getElementById('m-upi-payee').textContent = cfg.payee;
+      document.getElementById('m-upi-link').href =
+        `upi://pay?pa=${encodeURIComponent(cfg.vpa)}&pn=${encodeURIComponent(cfg.payee)}&am=${encodeURIComponent(amount)}&tn=${encodeURIComponent(cfg.note)}&cu=INR`;
+
+      const img = document.getElementById('m-upi-qr-img');
+      const svg = document.getElementById('m-upi-qr-svg');
+      if (cfg.qrDataUrl) {
+        img.src = cfg.qrDataUrl;
+        img.hidden = false;
+        svg.style.display = 'none';
+      } else {
+        img.hidden = true;
+        svg.style.display = 'block';
+      }
+    }
+
+    function copyMobileUpi() {
+      const vpa = document.getElementById('m-upi-vpa').textContent.trim();
+      const btn = document.getElementById('m-copy-upi');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(vpa).catch(() => {});
+      }
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy ID'; }, 1800);
+    }
+
+    function showMobileError(msg) {
+      const box = document.getElementById('m-reg-error');
+      document.getElementById('m-reg-error-text').textContent = msg;
+      box.hidden = false;
+    }
+
+    function submitMobileReg() {
+      const ign = document.getElementById('m-ign').value.trim();
+      const uid = document.getElementById('m-uid').value.trim();
+      const wa = document.getElementById('m-wa').value.replace(/\D/g, '');
+      if (!ign || !/^\d{8,12}$/.test(uid) || wa.length < 10) {
+        return showMobileError('Enter valid Captain IGN, 8–12 digit UID, and 10-digit WhatsApp.');
+      }
+      if (mIsPaid) {
+        const utr = document.getElementById('m-utr').value.trim();
+        if (!/^\d{12}$/.test(utr)) {
+          return showMobileError('Enter a valid 12-digit UPI UTR / Transaction ID.');
+        }
+      }
+      document.getElementById('m-reg-error').hidden = true;
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('m-reg-id').textContent = `SEA-FF-2026-${rand}`;
+      document.getElementById('m-form-card').hidden = true;
+      document.getElementById('m-success-card').hidden = false;
+      document.getElementById('m-bar-2').className = 'h-1.5 rounded-full bg-dark-primary';
+      document.getElementById('m-bar-3').className = 'h-1.5 rounded-full bg-dark-primary';
+      document.getElementById('m-bar-4').className = 'h-1.5 rounded-full bg-dark-primary';
+    }
+
+    syncMobileUpi();
+  </script>
+
+
+</body></html>

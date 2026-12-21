@@ -1,0 +1,492 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tournaments &amp; Details — Surat Esports Arena</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'dark-primary': '#DDB7FF',
+        'dark-on-primary': '#490080',
+        'dark-primary-container': '#B76DFF',
+        'dark-on-primary-container': '#260046',
+        'dark-secondary': '#7BD0FF',
+        'dark-on-secondary': '#00354A',
+        'dark-secondary-container': '#00A6E0',
+        'dark-on-secondary-container': '#00374D',
+        'dark-tertiary': '#FFB783',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#D97722',
+        'dark-on-tertiary-container': '#291000',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111318',
+        'dark-on-background': '#E2E2E9',
+        'dark-surface': '#111318',
+        'dark-surface-dim': '#111318',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#282A2F',
+        'dark-surface-container-highest': '#33353A',
+        'dark-on-surface': '#E2E2E9',
+        'dark-surface-variant': '#4D4354',
+        'dark-on-surface-variant': '#CFC2D6',
+        'dark-outline': '#988D9F',
+        'dark-outline-variant': '#4D4354',
+        'dark-inverse-surface': '#E2E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#842BD2',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Titillium Web"', 'sans-serif'],
+        'headline': ['"Titillium Web"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"Titillium Web"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-[1024px] flex flex-col pb-20 md:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Glassmorphic Header (Shared Shell) -->
+  <header class="sticky top-0 z-40 bg-dark-surface/90 backdrop-blur-md border-b border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../home/SuratEsportsArenaHome.html" class="flex items-center gap-gutter-sm rounded">
+        <div class="w-9 h-9 rounded bg-dark-primary/15 border border-dark-primary/40 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-dark-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+            <path d="M12 7L16 12L12 17L8 12L12 7Z" fill="currentColor"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-label-lg text-dark-on-surface tracking-wide leading-none" data-design-text-token="label-lg">SURAT ESPORTS ARENA</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant leading-none mt-1" data-design-text-token="body-sm">Surat, Gujarat • IST</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="../home/SuratEsportsArenaHome.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">Home</a>
+        <a href="TournamentListing.html" class="font-label text-label-lg text-dark-primary border-b-2 border-dark-primary py-1" data-design-text-token="label-lg">Tournaments</a>
+        <a href="../registration/PlayerRegistration.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">Register</a>
+        <a href="../admin/AdminDashboard.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-secondary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Admin Console</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../registration/PlayerRegistration.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md md:px-gutter-lg py-gutter-sm min-h-[40px] rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary-container hover:text-dark-on-primary-container">
+          <span data-design-text-token="label-lg">Register Squad</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+    <!-- Page Header & Filters -->
+    <section class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-display-md-mobile md:text-display-md text-dark-on-surface" data-design-text-token="display-md">Tournaments</h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant mt-1" data-design-text-token="body-md">
+            Filter by game, format, or status. Night match schedules are configurable in Asia/Kolkata (IST).
+          </p>
+        </div>
+        <span id="tournament-count" class="font-mono text-mono-sm text-dark-secondary tabular-nums" data-design-text-token="mono-sm">Showing 5 tournaments</span>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md grid grid-cols-1 md:grid-cols-4 gap-gutter-md">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Search</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-dark-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="filter-search" type="search" placeholder="Search tournament..." oninput="filterTournaments()" class="w-full pl-10 pr-gutter-md py-gutter-sm min-h-[40px] rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md placeholder:text-dark-outline focus:border-dark-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Game</span>
+          <select id="filter-game" onchange="filterTournaments()" class="w-full px-gutter-md py-gutter-sm min-h-[40px] rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <option value="all">All Games</option>
+            <option value="Free Fire">Free Fire (Active)</option>
+            <option value="BGMI">BGMI (Roadmap)</option>
+            <option value="Valorant">Valorant (Roadmap)</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Format</span>
+          <select id="filter-format" onchange="filterTournaments()" class="w-full px-gutter-md py-gutter-sm min-h-[40px] rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <option value="all">All Formats</option>
+            <option value="Solo">Solo</option>
+            <option value="Duo">Duo</option>
+            <option value="Squad">Squad</option>
+            <option value="Clash Squad">Clash Squad (4v4)</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Status</span>
+          <select id="filter-status" onchange="filterTournaments()" class="w-full px-gutter-md py-gutter-sm min-h-[40px] rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <option value="all">All Statuses</option>
+            <option value="Registration Open">Registration Open</option>
+            <option value="Check-in Open">Check-in Open</option>
+            <option value="Live">Live</option>
+            <option value="Upcoming">Upcoming</option>
+            <option value="Registration Closed">Registration Closed</option>
+            <option value="Completed">Completed</option>
+            <option value="Draft">Draft</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- Tournament Grid + Details Split -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Tournament Cards List -->
+      <div id="tournament-grid" class="lg:col-span-7 flex flex-col gap-gutter-md"></div>
+
+      <!-- Dedicated Tournament Details Inspector -->
+      <aside id="tournament-detail-panel" class="lg:col-span-5 bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-lg sticky top-20 flex flex-col gap-gutter-md">
+        <!-- Populated by JS -->
+      </aside>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Mobile Bottom Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-dark-surface-container/95 backdrop-blur-md border-t border-dark-outline-variant grid grid-cols-4 h-16">
+    <a href="../home/SuratEsportsArenaHome.html" class="flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+    </a>
+    <a href="TournamentListing.html" class="flex flex-col items-center justify-center gap-1 text-dark-primary">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emoji_events</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Events</span>
+    </a>
+    <a href="../registration/PlayerRegistration.html" class="flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">how_to_reg</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Register</span>
+    </a>
+    <a href="../admin/AdminDashboard.html" class="flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Admin</span>
+    </a>
+  </nav>
+
+  <script>
+    const tournaments = [
+      {
+        id: 'sea-ff-s4',
+        title: 'Surat Night Cup — Season 4',
+        game: 'Free Fire',
+        mode: 'Battle Royale',
+        format: 'Squad',
+        status: 'Live',
+        deadline: 'Closed (Check-in Open)',
+        date: 'Tonight • Configurable',
+        timing: '9:00 PM – 10:00 PM IST',
+        prizePool: '₹25,000',
+        prizeSplit: '1st: ₹12,000 • 2nd: ₹8,000 • 3rd: ₹5,000',
+        entryFee: '₹100 / Squad',
+        capacity: 48,
+        registered: 44,
+        rules: 'Level 40+ accounts only. No emulators. No teaming. 4 Groups (12 squads each), top 3 per group advance to Finals.',
+        organizers: 'Ravikumar (Main) & Chandu (Co-Organizer)',
+        sponsors: 'Surat FiberNet (Title), Diamond Gear IN (Gold)',
+        streamUrl: 'YouTube Live & Instagram Live',
+        description: 'Flagship 48-squad Free Fire Battle Royale championship for Surat and South Gujarat squads across Bermuda, Purgatory, and Kalahari.'
+      },
+      {
+        id: 'sea-cs-02',
+        title: 'Diamond Clash 4v4 Qualifiers',
+        game: 'Free Fire',
+        mode: 'Clash Squad',
+        format: 'Clash Squad',
+        status: 'Registration Open',
+        deadline: '24 Dec 2026, 6:00 PM IST',
+        date: '25 Dec 2026',
+        timing: '8:00 PM – 9:00 PM IST',
+        prizePool: '₹15,000',
+        prizeSplit: '1st: ₹9,000 • 2nd: ₹4,000 • 3rd: ₹2,000',
+        entryFee: 'Free Entry',
+        capacity: 16,
+        registered: 11,
+        rules: 'Best-of-3 bracket rounds. Character skills enabled. Gun attributes off for competitive parity.',
+        organizers: 'Ravikumar & Chandu',
+        sponsors: 'Vesu Gaming Cafe (Silver)',
+        streamUrl: 'YouTube Live',
+        description: 'Fast-paced 16-squad single-elimination Clash Squad bracket. Ideal for aggressive close-quarters squads.'
+      },
+      {
+        id: 'sea-solo-05',
+        title: 'Gujarat Solo Showdown',
+        game: 'Free Fire',
+        mode: 'Battle Royale',
+        format: 'Solo',
+        status: 'Upcoming',
+        deadline: 'Date TBD by Organizers',
+        date: 'TBD (Night Slot)',
+        timing: '10:00 PM – 11:00 PM IST',
+        prizePool: '₹10,000',
+        prizeSplit: '1st: ₹5,000 • 2nd: ₹3,000 • 3rd: ₹2,000',
+        entryFee: '₹50 / Player',
+        capacity: 48,
+        registered: 0,
+        rules: 'Individual registration. 1 point per elimination + placement points. Final date confirmed 48h prior.',
+        organizers: 'Chandu (Lead) & Ravikumar',
+        sponsors: 'Gujarat Esports Hub',
+        streamUrl: 'YouTube Live',
+        description: 'Pure individual skill test across 3 night lobbies. Open to all mobile players in Gujarat.'
+      },
+      {
+        id: 'sea-duo-01',
+        title: 'Tapi Duo Rush Night',
+        game: 'Free Fire',
+        mode: 'Battle Royale',
+        format: 'Duo',
+        status: 'Registration Open',
+        deadline: '28 Dec 2026, 7:00 PM IST',
+        date: '29 Dec 2026',
+        timing: '11:00 PM – 12:00 AM IST',
+        prizePool: '₹12,000',
+        prizeSplit: '1st: ₹6,500 • 2nd: ₹3,500 • 3rd: ₹2,000',
+        entryFee: '₹80 / Duo',
+        capacity: 24,
+        registered: 16,
+        rules: '24 Duos per lobby. Both players must have verified Surat/Gujarat city registration.',
+        organizers: 'Ravikumar & Chandu',
+        sponsors: 'Surat FiberNet',
+        streamUrl: 'Instagram Live',
+        description: 'Late-night Duo tournament featuring high-tempo rotations and aggressive elimination scoring.'
+      },
+      {
+        id: 'sea-bgmi-road',
+        title: 'Surat BGMI Pro Scrims (Preview)',
+        game: 'BGMI',
+        mode: 'Battle Royale',
+        format: 'Squad',
+        status: 'Draft',
+        deadline: 'TBD',
+        date: 'TBD',
+        timing: '9:00 PM – 10:00 PM IST',
+        prizePool: '₹30,000',
+        prizeSplit: 'TBD',
+        entryFee: 'Free (Invite / Open)',
+        capacity: 25,
+        registered: 0,
+        rules: 'Upcoming multi-game expansion event on Surat Esports Arena.',
+        organizers: 'Ravikumar & Chandu',
+        sponsors: 'Open for Title Sponsor',
+        streamUrl: 'YouTube Live',
+        description: 'Platform-ready BGMI tournament slot demonstrating multi-game scalability.'
+      }
+    ];
+
+    let selectedId = tournaments[0].id;
+
+    function statusBadgeClass(status) {
+      if (status === 'Live' || status === 'Check-in Open') return 'bg-dark-secondary/20 text-dark-secondary';
+      if (status === 'Registration Open') return 'bg-dark-primary/20 text-dark-primary';
+      if (status === 'Completed') return 'bg-success/20 text-success';
+      if (status === 'Cancelled') return 'bg-dark-error/20 text-dark-error';
+      return 'bg-dark-surface-container-highest text-dark-on-surface-variant';
+    }
+
+    function renderDetail(t) {
+      const panel = document.getElementById('tournament-detail-panel');
+      const pct = Math.round((t.registered / t.capacity) * 100);
+      panel.innerHTML = `
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <span class="font-label text-label-sm text-dark-secondary" data-design-text-token="label-sm">${t.game} • ${t.mode}</span>
+            <h2 class="font-headline text-headline-md text-dark-on-surface mt-1" data-design-text-token="headline-md">${t.title}</h2>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm ${statusBadgeClass(t.status)}" data-design-text-token="label-sm">${t.status}</span>
+        </div>
+        <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">${t.description}</p>
+        <div class="grid grid-cols-2 gap-gutter-sm p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant">
+          <div>
+            <span class="font-label text-label-sm text-dark-outline">Prize Pool</span>
+            <p class="font-mono text-mono-md text-dark-tertiary tabular-nums">${t.prizePool}</p>
+          </div>
+          <div>
+            <span class="font-label text-label-sm text-dark-outline">Entry Fee</span>
+            <p class="font-mono text-mono-md text-success tabular-nums">${t.entryFee}</p>
+          </div>
+          <div>
+            <span class="font-label text-label-sm text-dark-outline">Night Schedule</span>
+            <p class="font-mono text-mono-sm text-dark-on-surface tabular-nums">${t.timing}</p>
+          </div>
+          <div>
+            <span class="font-label text-label-sm text-dark-outline">Format</span>
+            <p class="font-mono text-mono-sm text-dark-on-surface">${t.format}</p>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between font-label text-label-sm text-dark-on-surface-variant mb-1">
+            <span>Team Slots</span>
+            <span class="font-mono tabular-nums">${t.registered} / ${t.capacity} (${pct}%)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+            <div class="h-full bg-dark-primary rounded-full" style="width: ${pct}%"></div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-gutter-sm text-body-sm text-dark-on-surface-variant border-t border-dark-outline-variant pt-gutter-md">
+          <div><strong class="text-dark-on-surface">Prize Distribution:</strong> ${t.prizeSplit}</div>
+          <div><strong class="text-dark-on-surface">Deadline:</strong> ${t.deadline}</div>
+          <div><strong class="text-dark-on-surface">Rules &amp; Eligibility:</strong> ${t.rules}</div>
+          <div><strong class="text-dark-on-surface">Organizers:</strong> ${t.organizers}</div>
+          <div><strong class="text-dark-on-surface">Sponsors:</strong> ${t.sponsors}</div>
+          <div><strong class="text-dark-on-surface">Broadcast:</strong> ${t.streamUrl}</div>
+        </div>
+        <div class="flex items-center gap-gutter-sm pt-gutter-sm">
+          <a href="../registration/PlayerRegistration.html" class="flex-1 text-center px-gutter-md py-gutter-sm min-h-[40px] rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary-container transition-colors duration-state-change">
+            Register for This Event
+          </a>
+        </div>
+      `;
+    }
+
+    function selectTournament(id) {
+      selectedId = id;
+      filterTournaments();
+    }
+
+    function filterTournaments() {
+      const q = document.getElementById('filter-search').value.toLowerCase();
+      const game = document.getElementById('filter-game').value;
+      const fmt = document.getElementById('filter-format').value;
+      const st = document.getElementById('filter-status').value;
+
+      const filtered = tournaments.filter(t => {
+        const matchQ = t.title.toLowerCase().includes(q) || t.game.toLowerCase().includes(q);
+        const matchGame = game === 'all' || t.game === game;
+        const matchFmt = fmt === 'all' || t.format === fmt;
+        const matchSt = st === 'all' || t.status === st;
+        return matchQ && matchGame && matchFmt && matchSt;
+      });
+
+      document.getElementById('tournament-count').textContent = `Showing ${filtered.length} tournament${filtered.length === 1 ? '' : 's'}`;
+      const grid = document.getElementById('tournament-grid');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-xl text-center text-dark-on-surface-variant">No tournaments match your current filters. Try resetting status or format.</div>`;
+        return;
+      }
+
+      if (!filtered.some(t => t.id === selectedId)) {
+        selectedId = filtered[0].id;
+      }
+
+      grid.innerHTML = filtered.map(t => {
+        const isSelected = t.id === selectedId;
+        return `
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-dark-surface-container border ${isSelected ? 'border-dark-primary' : 'border-dark-outline-variant'} rounded-md p-gutter-lg flex flex-col gap-gutter-md transition-colors duration-state-change hover:border-dark-primary">
+            <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="font-label text-label-sm text-dark-secondary">${t.game} • ${t.format}</span>
+                <h3 class="font-headline text-headline-sm text-dark-on-surface mt-0.5">${t.title}</h3>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm ${statusBadgeClass(t.status)}">${t.status}</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm text-body-sm">
+              <div><span class="text-dark-outline block">Date</span><span class="text-dark-on-surface font-mono text-mono-sm">${t.date}</span></div>
+              <div><span class="text-dark-outline block">Night Slot</span><span class="text-dark-on-surface font-mono text-mono-sm tabular-nums">${t.timing}</span></div>
+              <div><span class="text-dark-outline block">Prize Pool</span><span class="text-dark-tertiary font-mono text-mono-sm tabular-nums">${t.prizePool}</span></div>
+              <div><span class="text-dark-outline block">Slots</span><span class="text-dark-secondary font-mono text-mono-sm tabular-nums">${t.registered}/${t.capacity}</span></div>
+            </div>
+            <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant">
+              <button type="button" onclick="selectTournament('${t.id}')" class="flex-1 px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-md text-dark-on-surface hover:border-dark-secondary">
+                View Details
+              </button>
+              <a href="../registration/PlayerRegistration.html" class="flex-1 text-center px-gutter-md py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-md hover:bg-dark-primary-container">
+                Register Now
+              </a>
+            </footer>
+          </article>
+        `;
+      }).join('');
+
+      const active = filtered.find(t => t.id === selectedId) || filtered[0];
+      renderDetail(active);
+    }
+
+    filterTournaments();
+  </script>
+
+
+</body></html>

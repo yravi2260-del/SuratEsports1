@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Player Check-In &amp; Room Portal (Mobile) — Surat Esports Arena</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'dark-primary': '#DDB7FF',
+        'dark-on-primary': '#490080',
+        'dark-primary-container': '#B76DFF',
+        'dark-on-primary-container': '#260046',
+        'dark-secondary': '#7BD0FF',
+        'dark-on-secondary': '#00354A',
+        'dark-secondary-container': '#00A6E0',
+        'dark-on-secondary-container': '#00374D',
+        'dark-tertiary': '#FFB783',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#D97722',
+        'dark-on-tertiary-container': '#291000',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111318',
+        'dark-on-background': '#E2E2E9',
+        'dark-surface': '#111318',
+        'dark-surface-dim': '#111318',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#282A2F',
+        'dark-surface-container-highest': '#33353A',
+        'dark-on-surface': '#E2E2E9',
+        'dark-surface-variant': '#4D4354',
+        'dark-on-surface-variant': '#CFC2D6',
+        'dark-outline': '#988D9F',
+        'dark-outline-variant': '#4D4354',
+        'dark-inverse-surface': '#E2E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#842BD2',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Titillium Web"', 'sans-serif'],
+        'headline': ['"Titillium Web"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"Titillium Web"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-[884px] flex flex-col pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <header class="sticky top-0 z-40 bg-dark-surface/90 backdrop-blur-md border-b border-dark-outline-variant px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+    <a href="TournamentsMobile.html" class="inline-flex items-center gap-1 text-dark-on-surface-variant font-label text-label-md">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+      <span>Events</span>
+    </a>
+    <span class="font-headline text-label-lg text-dark-on-surface">Room Check-In</span>
+    <span class="font-mono text-mono-sm text-dark-primary">IST</span>
+  </header>
+
+  <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+    <!-- Lookup Box -->
+    <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-dark-on-surface">Registration ID *</span>
+        <input id="m-lookup-id" type="text" value="SEA-FF-0490" placeholder="e.g. SEA-FF-0490" class="w-full px-gutter-md py-gutter-sm min-h-10 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md uppercase focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+      </label>
+      <button type="button" onclick="mLookup()" class="w-full py-gutter-sm min-h-10 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">Check Status</button>
+      <div class="flex flex-wrap gap-1.5 pt-1">
+        <button type="button" onclick="mQuick(&#39;SEA-FF-0490&#39;)" class="px-2 py-1 rounded bg-success/15 text-success font-mono text-mono-sm">0490 Approved</button>
+        <button type="button" onclick="mQuick(&#39;SEA-FF-0488&#39;)" class="px-2 py-1 rounded bg-warning/15 text-warning font-mono text-mono-sm">0488 Pending</button>
+      </div>
+    </div>
+
+    <!-- Squad Result Card -->
+    <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-xs border-b border-dark-outline-variant pb-gutter-sm">
+        <div>
+          <span id="m-res-id" class="font-mono text-mono-sm text-dark-primary">SEA-FF-0490</span>
+          <h1 id="m-res-team" class="font-headline text-headline-md text-dark-on-surface">Adajan Apex</h1>
+          <span id="m-res-slot" class="font-body text-body-sm text-dark-on-surface-variant">Group A • Slot #07 • 9:00 PM IST</span>
+        </div>
+        <span id="m-res-badge" class="px-2.5 py-0.5 rounded-full bg-success/20 text-success font-label text-label-sm">Approved</span>
+      </div>
+
+      <div id="m-approved-box" class="flex flex-col gap-gutter-sm">
+        <button type="button" id="m-checkin-btn" onclick="mCheckIn()" class="w-full py-gutter-sm min-h-10 rounded bg-dark-secondary text-dark-on-secondary font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          Confirm Match Check-In
+        </button>
+
+        <div id="m-room-box" hidden class="bg-dark-surface-container-lowest border border-success/50 rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-success">Checked In • Room Unlocked</span>
+          <div class="flex items-center justify-between p-gutter-sm rounded bg-dark-surface-container border border-dark-outline-variant">
+            <div>
+              <span class="font-label text-label-sm text-dark-outline block">ROOM ID</span>
+              <span class="font-mono text-headline-sm text-dark-on-surface tabular-nums">8492014</span>
+            </div>
+            <button type="button" id="m-copy-id" onclick="mCopy(&#39;8492014&#39;, &#39;m-copy-id&#39;)" class="px-gutter-sm py-1.5 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-sm">Copy</button>
+          </div>
+          <div class="flex items-center justify-between p-gutter-sm rounded bg-dark-surface-container border border-dark-outline-variant">
+            <div>
+              <span class="font-label text-label-sm text-dark-outline block">PASSWORD</span>
+              <span class="font-mono text-headline-sm text-dark-primary">SEA2026</span>
+            </div>
+            <button type="button" id="m-copy-pass" onclick="mCopy(&#39;SEA2026&#39;, &#39;m-copy-pass&#39;)" class="px-gutter-sm py-1.5 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-sm">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="m-locked-box" hidden class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-warning">Room Credentials Locked</span>
+        <p id="m-locked-msg" class="font-body text-body-sm text-dark-on-surface-variant">Awaiting UTR &amp; UID approval by Ravikumar &amp; Chandu.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Mobile Bottom Navigation" class="fixed bottom-0 inset-x-0 z-40 bg-dark-surface-container/95 backdrop-blur-md border-t border-dark-outline-variant grid grid-cols-4 h-16">
+    <a href="HomeMobile.html" class="flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+      <span class="font-label text-label-sm">Home</span>
+    </a>
+    <a href="TournamentsMobile.html" class="flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emoji_events</span>
+      <span class="font-label text-label-sm">Events</span>
+    </a>
+    <a href="CheckInMobile.html" class="flex flex-col items-center justify-center gap-1 text-dark-primary">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+      <span class="font-label text-label-sm">Check-In</span>
+    </a>
+    <a href="../admin/AdminDashboard.html" class="flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+      <span class="font-label text-label-sm">Admin</span>
+    </a>
+  </nav>
+
+  <script>
+    const mSquads = {
+      'SEA-FF-0490': { team: 'Adajan Apex', slot: 'Group A • Slot #07 • 9:00 PM IST', status: 'Approved' },
+      'SEA-FF-0488': { team: 'Surat Strikers', slot: 'Pending UTR Verification', status: 'Pending' }
+    };
+    function mQuick(id) { document.getElementById('m-lookup-id').value = id; mLookup(); }
+    function mLookup() {
+      const id = document.getElementById('m-lookup-id').value.trim().toUpperCase();
+      const rec = mSquads[id] || mSquads['SEA-FF-0490'];
+      document.getElementById('m-res-id').textContent = mSquads[id] ? id : 'SEA-FF-0490';
+      document.getElementById('m-res-team').textContent = rec.team;
+      document.getElementById('m-res-slot').textContent = rec.slot;
+      const badge = document.getElementById('m-res-badge');
+      if (rec.status === 'Approved') {
+        badge.textContent = 'Approved';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-success/20 text-success font-label text-label-sm';
+        document.getElementById('m-approved-box').hidden = false;
+        document.getElementById('m-locked-box').hidden = true;
+        document.getElementById('m-checkin-btn').hidden = false;
+        document.getElementById('m-room-box').hidden = true;
+      } else {
+        badge.textContent = 'Pending';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-warning/20 text-warning font-label text-label-sm';
+        document.getElementById('m-approved-box').hidden = true;
+        document.getElementById('m-locked-box').hidden = false;
+      }
+    }
+    function mCheckIn() {
+      document.getElementById('m-checkin-btn').hidden = true;
+      document.getElementById('m-room-box').hidden = false;
+      const badge = document.getElementById('m-res-badge');
+      badge.textContent = 'Checked In';
+      badge.className = 'px-2.5 py-0.5 rounded-full bg-dark-secondary/20 text-dark-secondary font-label text-label-sm';
+    }
+    function mCopy(val, id) {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).catch(() => {});
+      const btn = document.getElementById(id);
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    }
+  </script>
+
+
+</body></html>

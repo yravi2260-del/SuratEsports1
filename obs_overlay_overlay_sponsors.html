@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OBS Overlay — /overlay/sponsors</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'dark-primary': '#DDB7FF',
+        'dark-on-primary': '#490080',
+        'dark-primary-container': '#B76DFF',
+        'dark-on-primary-container': '#260046',
+        'dark-secondary': '#7BD0FF',
+        'dark-on-secondary': '#00354A',
+        'dark-secondary-container': '#00A6E0',
+        'dark-on-secondary-container': '#00374D',
+        'dark-tertiary': '#FFB783',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#D97722',
+        'dark-on-tertiary-container': '#291000',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111318',
+        'dark-on-background': '#E2E2E9',
+        'dark-surface': '#111318',
+        'dark-surface-dim': '#111318',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#282A2F',
+        'dark-surface-container-highest': '#33353A',
+        'dark-on-surface': '#E2E2E9',
+        'dark-surface-variant': '#4D4354',
+        'dark-on-surface-variant': '#CFC2D6',
+        'dark-outline': '#988D9F',
+        'dark-outline-variant': '#4D4354',
+        'dark-inverse-surface': '#E2E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#842BD2',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Titillium Web"', 'sans-serif'],
+        'headline': ['"Titillium Web"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"Titillium Web"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { background: transparent !important; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="text-dark-on-surface font-body min-h-[1024px] flex flex-col justify-between pointer-events-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Sponsor Strip (Optional via Layout Mode) -->
+  <div id="layout-top" hidden class="w-full px-gutter-lg pt-gutter-md flex justify-center">
+    <div class="bg-dark-surface-container-lowest/90 backdrop-blur-md border border-dark-outline-variant rounded-md px-gutter-lg py-gutter-sm flex items-center gap-gutter-lg">
+      <span class="font-label text-label-sm text-dark-tertiary">PRESENTED BY</span>
+      <span class="font-headline text-headline-sm text-dark-on-surface">Surat FiberNet</span>
+      <span class="text-dark-outline-variant">|</span>
+      <span class="font-headline text-headline-sm text-dark-secondary">Diamond Gear IN</span>
+    </div>
+  </div>
+
+  <!-- Middle Row: Left / Right Vertical Sponsor Panels -->
+  <div class="flex-1 flex items-center justify-between px-gutter-lg py-gutter-md">
+    <aside id="layout-left" class="w-48 bg-dark-surface-container-lowest/90 backdrop-blur-md border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md pointer-events-auto">
+      <div class="border-b border-dark-outline-variant pb-gutter-xs">
+        <span class="font-label text-label-sm text-dark-tertiary block">TITLE SPONSOR</span>
+        <span id="rotating-sponsor-name" class="font-headline text-headline-sm text-dark-on-surface block mt-0.5">Surat FiberNet</span>
+        <span id="rotating-sponsor-tag" class="font-body text-body-sm text-dark-on-surface-variant block">1 Gbps Low-Ping Fiber</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-dark-secondary">GOLD PARTNER</span>
+        <span class="font-headline text-label-lg text-dark-on-surface">Diamond Gear IN</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-dark-primary">SILVER PARTNER</span>
+        <span class="font-headline text-label-lg text-dark-on-surface">Vesu Gaming Cafe</span>
+      </div>
+    </aside>
+
+    <!-- Layout Preview Switcher (Hidden in OBS when ?obs=1) -->
+    <div id="preview-controls" class="bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant rounded-md p-gutter-sm flex flex-wrap gap-gutter-xs pointer-events-auto self-start">
+      <button type="button" onclick="setLayout(&#39;l-shape&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-dark-primary text-dark-on-primary font-label text-label-sm focus-visible:ring-2 focus-visible:ring-dark-primary">L-Shape</button>
+      <button type="button" onclick="setLayout(&#39;left&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm focus-visible:ring-2 focus-visible:ring-dark-primary">Left Panel</button>
+      <button type="button" onclick="setLayout(&#39;bottom&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm focus-visible:ring-2 focus-visible:ring-dark-primary">Bottom Banner</button>
+      <button type="button" onclick="setLayout(&#39;top&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm focus-visible:ring-2 focus-visible:ring-dark-primary">Top Strip</button>
+    </div>
+  </div>
+
+  <!-- Bottom Sponsor Banner (Part of L-Shape or Standalone Bottom) -->
+  <footer id="layout-bottom" class="w-full px-gutter-lg pb-gutter-md">
+    <div class="bg-dark-surface-container-lowest/90 backdrop-blur-md border border-dark-outline-variant rounded-md px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <span class="px-gutter-sm py-gutter-xs rounded bg-dark-tertiary/15 border border-dark-tertiary/40 text-dark-tertiary font-label text-label-sm">OFFICIAL PARTNERS</span>
+        <span class="font-headline text-headline-sm text-dark-on-surface">Surat FiberNet</span>
+        <span class="text-dark-outline">•</span>
+        <span class="font-headline text-headline-sm text-dark-secondary">Diamond Gear IN</span>
+        <span class="text-dark-outline">•</span>
+        <span class="font-headline text-headline-sm text-dark-primary">Vesu Gaming Cafe</span>
+      </div>
+      <span class="font-mono text-mono-sm text-dark-on-surface-variant">SURATESPORTSARENA.IN</span>
+    </div>
+  </footer>
+
+  <script>
+    const sponsors = [
+      { name: 'Surat FiberNet', tag: '1 Gbps Low-Ping Fiber' },
+      { name: 'Diamond Gear IN', tag: 'Pro Mobile Triggers & Audio' },
+      { name: 'Vesu Gaming Cafe', tag: 'Official Surat LAN Arena' }
+    ];
+    let sIdx = 0;
+
+    function setLayout(mode) {
+      document.getElementById('layout-left').hidden = !(mode === 'l-shape' || mode === 'left');
+      document.getElementById('layout-bottom').hidden = !(mode === 'l-shape' || mode === 'bottom');
+      document.getElementById('layout-top').hidden = !(mode === 'top');
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('obs') === '1') {
+      document.getElementById('preview-controls').hidden = true;
+    }
+    if (params.get('layout')) {
+      setLayout(params.get('layout'));
+    }
+
+    setInterval(() => {
+      sIdx = (sIdx + 1) % sponsors.length;
+      document.getElementById('rotating-sponsor-name').textContent = sponsors[sIdx].name;
+      document.getElementById('rotating-sponsor-tag').textContent = sponsors[sIdx].tag;
+    }, 5000);
+  </script>
+
+
+</body></html>

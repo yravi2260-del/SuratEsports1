@@ -1,0 +1,528 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surat Esports Arena — Competitive Gaming &amp; Tournament Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'dark-primary': '#DDB7FF',
+        'dark-on-primary': '#490080',
+        'dark-primary-container': '#B76DFF',
+        'dark-on-primary-container': '#260046',
+        'dark-secondary': '#7BD0FF',
+        'dark-on-secondary': '#00354A',
+        'dark-secondary-container': '#00A6E0',
+        'dark-on-secondary-container': '#00374D',
+        'dark-tertiary': '#FFB783',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#D97722',
+        'dark-on-tertiary-container': '#291000',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111318',
+        'dark-on-background': '#E2E2E9',
+        'dark-surface': '#111318',
+        'dark-surface-dim': '#111318',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#282A2F',
+        'dark-surface-container-highest': '#33353A',
+        'dark-on-surface': '#E2E2E9',
+        'dark-surface-variant': '#4D4354',
+        'dark-on-surface-variant': '#CFC2D6',
+        'dark-outline': '#988D9F',
+        'dark-outline-variant': '#4D4354',
+        'dark-inverse-surface': '#E2E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#842BD2',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Titillium Web"', 'sans-serif'],
+        'headline': ['"Titillium Web"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"Titillium Web"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-[1024px] flex flex-col pb-20 md:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Glassmorphic Header -->
+  <header class="sticky top-0 z-40 bg-dark-surface/90 backdrop-blur-md border-b border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <a href="SuratEsportsArenaHome.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary rounded">
+        <div class="w-9 h-9 rounded bg-dark-primary/15 border border-dark-primary/40 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-dark-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+            <path d="M12 7L16 12L12 17L8 12L12 7Z" fill="currentColor"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-label-lg text-dark-on-surface tracking-wide leading-none" data-design-text-token="label-lg">SURAT ESPORTS ARENA</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant leading-none mt-1" data-design-text-token="body-sm">Surat, Gujarat • IST</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="SuratEsportsArenaHome.html" class="font-label text-label-lg text-dark-primary border-b-2 border-dark-primary py-1" data-design-text-token="label-lg">Home</a>
+        <a href="../tournaments/TournamentListing.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">Tournaments</a>
+        <a href="../registration/PlayerRegistration.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">Register</a>
+        <a href="../admin/AdminDashboard.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-secondary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Admin Console</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../registration/PlayerRegistration.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md md:px-gutter-lg py-gutter-sm min-h-[40px] rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container hover:text-dark-on-primary-container">
+          <span data-design-text-token="label-lg">Register Squad</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="relative border-b border-dark-outline-variant overflow-hidden bg-dark-surface-container-lowest">
+      <div class="absolute inset-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZmyNZGl6Z6GnRwSiX4_0DOyGT2GADsJHxQgT6h3VcKYWyLQDgDaKlVMWoBlPpG4onzyCgKm847IuYrO0454D5xkYZ4mvcIOg1oP4OlrbvT_TbNnwVLqU_ndRP4aTRT6J9XW9IuIw8C5cq_u7o9XvolsaN1NPcqGd4umaeiGk5N18pvAqKzRi-fi78G07Zp6OOClorEMJrHdGaJMdiPbmi8fwBTJ0t3zMVMpIFgfoAA7keNUUdjCZUvQY" alt="Surat Esports Arena tournament stage" class="w-full h-full object-cover opacity-45">
+        <div class="absolute inset-0 bg-gradient-to-r from-dark-surface-container-lowest via-dark-surface-container-lowest/85 to-dark-surface-container-lowest/40"></div>
+      </div>
+      <div class="relative max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container/90 border border-dark-outline-variant">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="inline-block w-2.5 h-2.5 rounded-full bg-dark-error"></span>
+            <span class="font-label text-label-sm text-dark-secondary" data-design-text-token="label-sm">SEASON 4 NIGHT SERIES • FREE FIRE</span>
+          </div>
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance" data-design-text-token="display-lg">
+            Competitive Night Tournaments Built for Surat’s Best Squads
+          </h1>
+          <p class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            Structured Free Fire Battle Royale and Clash Squad championships with verified UID rosters, automated group brackets, live points tables, and OBS broadcast overlays. Hosted by Ravikumar &amp; Chandu.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="../registration/PlayerRegistration.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-dark-primary-container hover:text-dark-on-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">how_to_reg</span>
+              <span data-design-text-token="label-lg">Register Your Squad</span>
+            </a>
+            <a href="../tournaments/TournamentListing.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:border-dark-secondary hover:text-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">emoji_events</span>
+              <span data-design-text-token="label-lg">Explore Tournaments</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Featured Live Match Card -->
+        <div class="lg:col-span-5">
+          <article class="bg-dark-surface-container/95 backdrop-blur-md border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-dark-secondary uppercase tracking-wider" data-design-text-token="label-sm">Live Broadcast Tonight</span>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-secondary/20 text-dark-secondary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Check-in Open</span>
+              </span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Surat Night Cup — Season 4</h2>
+              <p class="font-body text-body-md text-dark-on-surface-variant mt-1" data-design-text-token="body-md">Free Fire • Battle Royale Squad • Group A &amp; B</p>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-md p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant">
+              <div>
+                <p class="font-label text-label-sm text-dark-outline" data-design-text-token="label-sm">Night Slot (IST)</p>
+                <p class="font-mono text-mono-md text-dark-on-surface tabular-nums mt-1" data-design-text-token="mono-md">9:00 PM – 10:00 PM</p>
+              </div>
+              <div>
+                <p class="font-label text-label-sm text-dark-outline" data-design-text-token="label-sm">Prize Pool</p>
+                <p class="font-mono text-mono-md text-dark-tertiary tabular-nums mt-1" data-design-text-token="mono-md">₹25,000</p>
+              </div>
+              <div>
+                <p class="font-label text-label-sm text-dark-outline" data-design-text-token="label-sm">Registered Squads</p>
+                <p class="font-mono text-mono-md text-dark-secondary tabular-nums mt-1" data-design-text-token="mono-md">44 / 48</p>
+              </div>
+              <div>
+                <p class="font-label text-label-sm text-dark-outline" data-design-text-token="label-sm">Entry Fee</p>
+                <p class="font-mono text-mono-md text-success tabular-nums mt-1" data-design-text-token="mono-md">₹100 / Squad</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <a href="../tournaments/TournamentListing.html" class="flex-1 text-center px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-md text-dark-on-surface hover:border-dark-secondary hover:text-dark-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Match Schedule</span>
+              </a>
+              <a href="../registration/PlayerRegistration.html" class="flex-1 text-center px-gutter-md py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-md hover:bg-dark-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Claim Last 4 Slots</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration Opening Announcement Banner -->
+    <section class="bg-dark-surface-container-low border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-[20px] text-dark-tertiary shrink-0" aria-hidden="true">campaign</span>
+          <p class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">
+            <span class="font-label text-label-md text-dark-tertiary mr-2">ANNOUNCEMENT:</span>
+            Registrations are open for <strong class="text-dark-on-surface">Diamond Clash 4v4 Qualifiers</strong>. Room ID &amp; Password release 15 minutes before match start.
+          </p>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button type="button" onclick="copyAnnouncement()" id="copy-ann-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-sm text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+            <span data-design-text-token="label-sm">Copy Notice</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tournament Statistics & Prize Pool Strip -->
+    <section class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md md:gap-gutter-lg">
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Total Prize Pool Awarded</span>
+          <span class="font-headline text-headline-lg text-dark-tertiary tabular-nums" data-design-text-token="headline-lg">₹1,25,000+</span>
+          <span class="font-body text-body-sm text-dark-outline" data-design-text-token="body-sm">Across 14 verified events</span>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Registered Surat Players</span>
+          <span class="font-headline text-headline-lg text-dark-primary tabular-nums" data-design-text-token="headline-lg">1,480+</span>
+          <span class="font-body text-body-sm text-dark-outline" data-design-text-token="body-sm">UID-verified competitors</span>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Night Match Window</span>
+          <span class="font-headline text-headline-lg text-dark-secondary tabular-nums" data-design-text-token="headline-lg">8 PM – 12 AM</span>
+          <span class="font-body text-body-sm text-dark-outline" data-design-text-token="body-sm">Asia/Kolkata (IST)</span>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Multi-Game Roadmap</span>
+          <span class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">FF • BGMI • VAL</span>
+          <span class="font-body text-body-sm text-dark-outline" data-design-text-token="body-sm">Free Fire live now</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active & Upcoming Tournaments -->
+    <section class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pb-section">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-lg">
+        <div>
+          <h2 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Upcoming &amp; Live Tournaments</h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant mt-1" data-design-text-token="body-md">All times in IST. Select a tournament to inspect rules, prize split, and group schedule.</p>
+        </div>
+        <a href="../tournaments/TournamentListing.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-dark-secondary hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">View All Tournaments</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Card 1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-dark-surface-container border border-dark-outline-variant rounded-md overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-dark-primary">
+          <div>
+            <div class="relative h-40 bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA32EmCuuylBylEyXGGGad_q2A45A1cuBlVgdcr2J5kaZAcrBsOkcnXRavnPVromuWys9M3Vw6yrHtzqx5wrxWyHS0AudF8oTOnMr_sIg9gYEN4Cfv8-etmCX2jjO9TGQNyUITMu5gFhlMQjE_E3Yq3SlgBAHm95742rwJD3eThxQ-1fbNYEJ8o1e51-Q_fIM-icbgFZ3owN8ZH2BwCLa1ZiGYocqJFxo6MIsD2lmBngDKRLsBpzigs1SzZs7Cs" alt="Surat Night Cup Season 4" class="w-full h-full object-cover opacity-80">
+              <span class="absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-full bg-dark-secondary/90 text-dark-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Live</span>
+              <span class="absolute top-3 right-3 px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-lowest/90 text-dark-on-surface font-mono text-mono-sm" data-design-text-token="mono-sm">Squad</span>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Surat Night Cup S4</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Free Fire • Battle Royale • 9:00 PM – 10:00 PM IST</p>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-dark-outline-variant">
+                <span class="font-mono text-mono-md text-dark-tertiary tabular-nums" data-design-text-token="mono-md">₹25,000 Pool</span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">44 / 48 Squads</span>
+              </div>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg flex items-center gap-gutter-sm">
+            <a href="../tournaments/TournamentListing.html" class="flex-1 text-center px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-md text-dark-on-surface hover:border-dark-secondary">
+              <span data-design-text-token="label-md">Details</span>
+            </a>
+            <a href="../registration/PlayerRegistration.html" class="flex-1 text-center px-gutter-md py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-md hover:bg-dark-primary-container">
+              <span data-design-text-token="label-md">Register</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-dark-surface-container border border-dark-outline-variant rounded-md overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-dark-primary">
+          <div>
+            <div class="relative h-40 bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0xfoGGmSy6Yi7ywpG1Ox0ujEUjcUise8HmSrbACHM8KOg1jptQHtVe0n537IoDz2cDn0Y9bbrKlb-D-f41w3Qt0xNPdBU6lA2ChMJM0dzQJfRECRGiJiFpiuOXkfKhjxMnXoYjvfMt8May9NfAHbWbRU4KxZw3QIRIq7ICeLmQHz7YVvtGviFbauatmJAhHMSZ0hmmAu7PpDfknMNSVNCgfiunhOQOJoT7k1yNdp9YO5s0JpRnCceY5kI" alt="Diamond Clash 4v4 Qualifiers" class="w-full h-full object-cover opacity-80">
+              <span class="absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-lowest/90 border border-dark-primary/40 text-dark-primary font-label text-label-sm" data-design-text-token="label-sm">Registration Open</span>
+              <span class="absolute top-3 right-3 px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-lowest/90 text-dark-on-surface font-mono text-mono-sm" data-design-text-token="mono-sm">Clash Squad</span>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Diamond Clash 4v4 Qualifiers</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Free Fire • 4v4 Bracket • 8:00 PM – 9:00 PM IST</p>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-dark-outline-variant">
+                <span class="font-mono text-mono-md text-dark-tertiary tabular-nums" data-design-text-token="mono-md">₹15,000 Pool</span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">11 / 16 Squads</span>
+              </div>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg flex items-center gap-gutter-sm">
+            <a href="../tournaments/TournamentListing.html" class="flex-1 text-center px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-md text-dark-on-surface hover:border-dark-secondary">
+              <span data-design-text-token="label-md">Details</span>
+            </a>
+            <a href="../registration/PlayerRegistration.html" class="flex-1 text-center px-gutter-md py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-md hover:bg-dark-primary-container">
+              <span data-design-text-token="label-md">Register</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-dark-surface-container border border-dark-outline-variant rounded-md overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-dark-primary">
+          <div>
+            <div class="relative h-40 bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZmyNZGl6Z6GnRwSiX4_0DOyGT2GADsJHxQgT6h3VcKYWyLQDgDaKlVMWoBlPpG4onzyCgKm847IuYrO0454D5xkYZ4mvcIOg1oP4OlrbvT_TbNnwVLqU_ndRP4aTRT6J9XW9IuIw8C5cq_u7o9XvolsaN1NPcqGd4umaeiGk5N18pvAqKzRi-fi78G07Zp6OOClorEMJrHdGaJMdiPbmi8fwBTJ0t3zMVMpIFgfoAA7keNUUdjCZUvQY" alt="Gujarat Solo Showdown" class="w-full h-full object-cover opacity-80">
+              <span class="absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-highest text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">Upcoming</span>
+              <span class="absolute top-3 right-3 px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-lowest/90 text-dark-on-surface font-mono text-mono-sm" data-design-text-token="mono-sm">Solo</span>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Gujarat Solo Showdown</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Free Fire • Solo BR • 10:00 PM – 11:00 PM IST</p>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-dark-outline-variant">
+                <span class="font-mono text-mono-md text-dark-tertiary tabular-nums" data-design-text-token="mono-md">₹10,000 Pool</span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0 / 48 Players</span>
+              </div>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg flex items-center gap-gutter-sm">
+            <a href="../tournaments/TournamentListing.html" class="flex-1 text-center px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-md text-dark-on-surface hover:border-dark-secondary">
+              <span data-design-text-token="label-md">Details</span>
+            </a>
+            <a href="../tournaments/TournamentListing.html" class="flex-1 text-center px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-md text-dark-on-surface-variant">
+              <span data-design-text-token="label-md">Notify Me</span>
+            </a>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- Previous Tournament Highlights & How to Participate -->
+    <section class="bg-dark-surface-container-low border-y border-dark-outline-variant py-section">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <!-- Previous Highlights -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Season 3 Final Standings</h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Top 3 podium finishers from Surat Night Cup Season 3 (48 Squads, 6 Matches).</p>
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full bg-dark-surface-container border border-dark-outline-variant rounded-md overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-dark-surface-container-lowest border-b border-dark-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant"><span data-design-text-token="label-md">Rank</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant"><span data-design-text-token="label-md">Squad</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant text-right"><span data-design-text-token="label-md">Elims</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant text-right"><span data-design-text-token="label-md">Points</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant text-right"><span data-design-text-token="label-md">Payout</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-dark-outline-variant">
+                <tr class="bg-dark-tertiary/10">
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-dark-tertiary tabular-nums"><span data-design-text-token="mono-md">#01</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface"><span data-design-text-token="body-md">Surat Strikers</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-dark-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-md">42</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-dark-primary text-right tabular-nums"><span data-design-text-token="mono-md">96</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-success text-right tabular-nums"><span data-design-text-token="mono-md">₹12,000</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-dark-secondary tabular-nums"><span data-design-text-token="mono-md">#02</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface"><span data-design-text-token="body-md">Tapi Titans</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-dark-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-md">35</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-dark-primary text-right tabular-nums"><span data-design-text-token="mono-md">84</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-success text-right tabular-nums"><span data-design-text-token="mono-md">₹8,000</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-dark-primary tabular-nums"><span data-design-text-token="mono-md">#03</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface"><span data-design-text-token="body-md">Adajan Apex</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-dark-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-md">31</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-dark-primary text-right tabular-nums"><span data-design-text-token="mono-md">77</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-success text-right tabular-nums"><span data-design-text-token="mono-md">₹5,000</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- How to Participate -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">How to Participate</h2>
+          <div class="flex flex-col gap-gutter-md">
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[24px] text-dark-primary shrink-0 mt-0.5" aria-hidden="true">assignment_ind</span>
+              <div>
+                <h3 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">1. Register Your Roster</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant mt-1" data-design-text-token="body-md">Submit verified Free Fire UIDs and WhatsApp contact to receive your unique Registration ID.</p>
+              </div>
+            </div>
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[24px] text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">vpn_key</span>
+              <div>
+                <h3 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">2. Receive Room Credentials</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant mt-1" data-design-text-token="body-md">Approved squads unlock private Room ID &amp; Password 15 minutes before the 8 PM–12 AM IST slot.</p>
+              </div>
+            </div>
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[24px] text-dark-tertiary shrink-0 mt-0.5" aria-hidden="true">leaderboard</span>
+              <div>
+                <h3 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">3. Climb the Live Table</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant mt-1" data-design-text-token="body-md">Placement and elimination points update live on stream and on the tournament leaderboard.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sponsors & Partners -->
+    <section class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md mb-gutter-lg">
+        <div>
+          <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Official Sponsors &amp; Partners</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant mt-1" data-design-text-token="body-sm">Powering Surat’s competitive gaming ecosystem.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md">
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-tertiary" data-design-text-token="label-sm">TITLE SPONSOR</span>
+          <span class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Surat FiberNet</span>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-secondary" data-design-text-token="label-sm">GOLD SPONSOR</span>
+          <span class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Diamond Gear IN</span>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-primary" data-design-text-token="label-sm">SILVER SPONSOR</span>
+          <span class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Vesu Gaming Cafe</span>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-outline" data-design-text-token="label-sm">SUPPORTING PARTNER</span>
+          <span class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Gujarat Esports Hub</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark-surface-container-lowest border-t border-dark-outline-variant py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div>
+        <p class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">SURAT ESPORTS ARENA</p>
+        <p class="font-body text-body-sm text-dark-on-surface-variant mt-1" data-design-text-token="body-sm">Organizers: Ravikumar (Main) &amp; Chandu (Co-Organizer) • Surat, Gujarat, India</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-dark-secondary hover:underline" data-design-text-token="label-md">WhatsApp Support</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface" data-design-text-token="label-md">YouTube Live</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface" data-design-text-token="label-md">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Mobile Bottom Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-dark-surface-container/95 backdrop-blur-md border-t border-dark-outline-variant grid grid-cols-4 h-16">
+    <a href="SuratEsportsArenaHome.html" class="flex flex-col items-center justify-center gap-1 text-dark-primary">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+    </a>
+    <a href="../tournaments/TournamentListing.html" class="flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emoji_events</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Events</span>
+    </a>
+    <a href="../registration/PlayerRegistration.html" class="flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">how_to_reg</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Register</span>
+    </a>
+    <a href="../admin/AdminDashboard.html" class="flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Admin</span>
+    </a>
+  </nav>
+
+  <script>
+    function copyAnnouncement() {
+      const text = "SURAT ESPORTS ARENA: Registrations are open for Diamond Clash 4v4 Qualifiers (Free Fire). Night slot 8 PM - 9 PM IST. Register now!";
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const btn = document.getElementById('copy-ann-btn');
+      if (btn) {
+        btn.querySelector('span:last-child').textContent = 'Copied!';
+        setTimeout(() => { btn.querySelector('span:last-child').textContent = 'Copy Notice'; }, 2000);
+      }
+    }
+  </script>
+
+
+</body></html>

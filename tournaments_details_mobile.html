@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tournaments &amp; Details (Mobile) — Surat Esports Arena</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'dark-primary': '#DDB7FF',
+        'dark-on-primary': '#490080',
+        'dark-primary-container': '#B76DFF',
+        'dark-on-primary-container': '#260046',
+        'dark-secondary': '#7BD0FF',
+        'dark-on-secondary': '#00354A',
+        'dark-secondary-container': '#00A6E0',
+        'dark-on-secondary-container': '#00374D',
+        'dark-tertiary': '#FFB783',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#D97722',
+        'dark-on-tertiary-container': '#291000',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111318',
+        'dark-on-background': '#E2E2E9',
+        'dark-surface': '#111318',
+        'dark-surface-dim': '#111318',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#282A2F',
+        'dark-surface-container-highest': '#33353A',
+        'dark-on-surface': '#E2E2E9',
+        'dark-surface-variant': '#4D4354',
+        'dark-on-surface-variant': '#CFC2D6',
+        'dark-outline': '#988D9F',
+        'dark-outline-variant': '#4D4354',
+        'dark-inverse-surface': '#E2E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#842BD2',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Titillium Web"', 'sans-serif'],
+        'headline': ['"Titillium Web"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"Titillium Web"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-[884px] flex flex-col pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <header class="sticky top-0 z-40 bg-dark-surface/90 backdrop-blur-md border-b border-dark-outline-variant px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+    <a href="HomeMobile.html" class="flex items-center gap-gutter-sm">
+      <div class="w-8 h-8 rounded bg-dark-primary/15 border border-dark-primary/40 flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4 text-dark-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+          <path d="M12 7L16 12L12 17L8 12L12 7Z" fill="currentColor"></path>
+        </svg>
+      </div>
+      <span class="font-headline text-label-lg text-dark-on-surface leading-none">SURAT ESPORTS ARENA</span>
+    </a>
+    <a href="RegistrationMobile.html" class="px-gutter-md py-gutter-xs rounded bg-dark-primary text-dark-on-primary font-label text-label-md">Register</a>
+  </header>
+
+  <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+    <div>
+      <h1 class="font-headline text-display-md-mobile text-dark-on-surface" data-design-text-token="display-md-mobile">Tournaments</h1>
+      <p class="font-body text-body-sm text-dark-on-surface-variant mt-0.5">Night match schedules in Asia/Kolkata (IST)</p>
+    </div>
+
+    <!-- Mobile Search & Filter -->
+    <div class="flex flex-col gap-gutter-sm">
+      <div class="relative flex items-center">
+        <span class="material-symbols-outlined text-[18px] text-dark-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+        <input id="m-search" type="search" placeholder="Search Free Fire events..." oninput="renderMobileList()" class="w-full pl-10 pr-gutter-md py-gutter-sm min-h-10 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface text-body-md focus:border-dark-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <select id="m-format" onchange="renderMobileList()" class="px-gutter-sm py-gutter-sm min-h-10 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface text-body-sm focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <option value="all">All Formats</option>
+          <option value="Squad">Squad</option>
+          <option value="Clash Squad">Clash Squad</option>
+          <option value="Duo">Duo</option>
+          <option value="Solo">Solo</option>
+        </select>
+        <select id="m-status" onchange="renderMobileList()" class="px-gutter-sm py-gutter-sm min-h-10 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface text-body-sm focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <option value="all">All Statuses</option>
+          <option value="Live">Live</option>
+          <option value="Registration Open">Registration Open</option>
+          <option value="Upcoming">Upcoming</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="m-list" class="flex flex-col gap-gutter-md"></div>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Mobile Bottom Navigation" class="fixed bottom-0 inset-x-0 z-40 bg-dark-surface-container/95 backdrop-blur-md border-t border-dark-outline-variant grid grid-cols-4 h-16">
+    <a href="HomeMobile.html" class="flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+      <span class="font-label text-label-sm">Home</span>
+    </a>
+    <a href="TournamentsMobile.html" class="flex flex-col items-center justify-center gap-1 text-dark-primary">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emoji_events</span>
+      <span class="font-label text-label-sm">Events</span>
+    </a>
+    <a href="RegistrationMobile.html" class="flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">how_to_reg</span>
+      <span class="font-label text-label-sm">Register</span>
+    </a>
+    <a href="../admin/AdminDashboard.html" class="flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+      <span class="font-label text-label-sm">Admin</span>
+    </a>
+  </nav>
+
+  <script>
+    const events = [
+      { id: 1, title: 'Surat Night Cup — Season 4', format: 'Squad', status: 'Live', time: '9 PM – 10 PM IST', prize: '₹25,000', slots: '44 / 48', fee: '₹100' },
+      { id: 2, title: 'Diamond Clash 4v4 Qualifiers', format: 'Clash Squad', status: 'Registration Open', time: '8 PM – 9 PM IST', prize: '₹15,000', slots: '11 / 16', fee: 'Free' },
+      { id: 3, title: 'Tapi Duo Rush Night', format: 'Duo', status: 'Registration Open', time: '11 PM – 12 AM IST', prize: '₹12,000', slots: '16 / 24', fee: '₹80' },
+      { id: 4, title: 'Gujarat Solo Showdown', format: 'Solo', status: 'Upcoming', time: '10 PM – 11 PM IST', prize: '₹10,000', slots: '0 / 48', fee: '₹50' }
+    ];
+
+    function renderMobileList() {
+      const q = document.getElementById('m-search').value.toLowerCase();
+      const f = document.getElementById('m-format').value;
+      const s = document.getElementById('m-status').value;
+      const list = events.filter(e => e.title.toLowerCase().includes(q) && (f === 'all' || e.format === f) && (s === 'all' || e.status === s));
+      document.getElementById('m-list').innerHTML = list.map(e => `
+        <article class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="font-label text-label-sm text-dark-secondary">Free Fire • ${e.format}</span>
+              <h2 class="font-headline text-headline-sm text-dark-on-surface">${e.title}</h2>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant font-label text-label-sm text-dark-primary shrink-0">${e.status}</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-xs text-body-sm pt-gutter-xs border-t border-dark-outline-variant">
+            <div><span class="text-dark-outline block">Slot</span><span class="font-mono text-mono-sm text-dark-on-surface tabular-nums">${e.time}</span></div>
+            <div><span class="text-dark-outline block">Prize</span><span class="font-mono text-mono-sm text-dark-tertiary tabular-nums">${e.prize}</span></div>
+            <div><span class="text-dark-outline block">Teams</span><span class="font-mono text-mono-sm text-dark-secondary tabular-nums">${e.slots}</span></div>
+          </div>
+          <a href="RegistrationMobile.html" class="w-full text-center py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-md">Register Now (${e.fee})</a>
+        </article>
+      `).join('');
+    }
+    renderMobileList();
+  </script>
+
+
+</body></html>

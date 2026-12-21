@@ -1,0 +1,991 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organizer Admin Command Center — Surat Esports Arena</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'dark-primary': '#DDB7FF',
+        'dark-on-primary': '#490080',
+        'dark-primary-container': '#B76DFF',
+        'dark-on-primary-container': '#260046',
+        'dark-secondary': '#7BD0FF',
+        'dark-on-secondary': '#00354A',
+        'dark-secondary-container': '#00A6E0',
+        'dark-on-secondary-container': '#00374D',
+        'dark-tertiary': '#FFB783',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#D97722',
+        'dark-on-tertiary-container': '#291000',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111318',
+        'dark-on-background': '#E2E2E9',
+        'dark-surface': '#111318',
+        'dark-surface-dim': '#111318',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#282A2F',
+        'dark-surface-container-highest': '#33353A',
+        'dark-on-surface': '#E2E2E9',
+        'dark-surface-variant': '#4D4354',
+        'dark-on-surface-variant': '#CFC2D6',
+        'dark-outline': '#988D9F',
+        'dark-outline-variant': '#4D4354',
+        'dark-inverse-surface': '#E2E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#842BD2',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Titillium Web"', 'sans-serif'],
+        'headline': ['"Titillium Web"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"Titillium Web"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Desktop Sidebar (min-h-screen, 260px) -->
+  <aside id="admin-sidebar" class="w-full lg:w-[260px] lg:min-h-[1024px] bg-dark-surface-container-lowest border-b lg:border-b-0 lg:border-r border-dark-outline-variant flex flex-col shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+    <div class="p-gutter-md border-b border-dark-outline-variant flex items-center justify-between">
+      <a href="../home/SuratEsportsArenaHome.html" class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-dark-primary/15 border border-dark-primary/40 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 text-dark-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+            <path d="M12 7L16 12L12 17L8 12L12 7Z" fill="currentColor"></path>
+          </svg>
+        </div>
+        <div>
+          <span class="font-headline text-label-md text-dark-on-surface block leading-none">SEA ADMIN</span>
+          <span class="font-mono text-mono-sm text-dark-secondary block mt-0.5">Demo Mode (Local)</span>
+        </div>
+      </a>
+      <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-2 rounded bg-dark-surface-container-high text-dark-on-surface" aria-label="Toggle Menu">
+        <span class="material-symbols-outlined text-[20px]">menu</span>
+      </button>
+    </div>
+
+    <!-- Organizer Role Switcher -->
+    <div class="p-gutter-md border-b border-dark-outline-variant">
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-dark-outline">ACTIVE ORGANIZER ACCOUNT</span>
+        <select id="role-select" onchange="switchRole()" class="w-full px-gutter-sm py-gutter-xs rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-body text-body-sm focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <option value="main">Ravikumar (Main Organizer)</option>
+          <option value="co">Chandu (Co-Organizer)</option>
+        </select>
+      </label>
+      <span id="role-badge" class="inline-block mt-2 font-mono text-mono-sm text-success">Full Permissions</span>
+    </div>
+
+    <!-- All 15 Admin Navigation Items -->
+    <nav id="admin-nav" aria-label="Admin Navigation" class="hidden lg:flex flex-col gap-1 p-gutter-sm overflow-y-auto flex-1">
+      <button type="button" onclick="showTab(&#39;dashboard&#39;)" data-tab="dashboard" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-dark-primary/15 text-dark-primary font-label text-label-md text-left">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span><span>Dashboard</span>
+      </button>
+      <button type="button" onclick="showTab(&#39;tournaments&#39;)" data-tab="tournaments" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md text-left">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">emoji_events</span><span>Tournaments</span>
+      </button>
+      <button type="button" onclick="showTab(&#39;registrations&#39;)" data-tab="registrations" class="nav-btn flex items-center justify-between px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md text-left">
+        <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">how_to_reg</span><span>Registrations</span></span>
+        <span class="px-2 py-0.5 rounded-full bg-warning/20 text-warning font-mono text-mono-sm">4</span>
+      </button>
+      <button type="button" onclick="showTab(&#39;players&#39;)" data-tab="players" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md text-left">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span><span>Players</span>
+      </button>
+      <button type="button" onclick="showTab(&#39;teams&#39;)" data-tab="teams" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md text-left">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span><span>Teams</span>
+      </button>
+      <button type="button" onclick="showTab(&#39;grouping&#39;)" data-tab="grouping" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md text-left">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspaces</span><span>Group Management</span>
+      </button>
+      <button type="button" onclick="showTab(&#39;matches&#39;)" data-tab="matches" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md text-left">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sports_esports</span><span>Match Management</span>
+      </button>
+      <button type="button" onclick="showTab(&#39;leaderboard&#39;)" data-tab="leaderboard" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md text-left">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">leaderboard</span><span>Leaderboard</span>
+      </button>
+      <button type="button" onclick="showTab(&#39;prizes&#39;)" data-tab="prizes" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md text-left">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span><span>Prize Management</span>
+      </button>
+      <button type="button" onclick="showTab(&#39;sponsors&#39;)" data-tab="sponsors" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md text-left">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">handshake</span><span>Sponsors</span>
+      </button>
+      <button type="button" onclick="showTab(&#39;streaming&#39;)" data-tab="streaming" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md text-left">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">live_tv</span><span>Live Streaming</span>
+      </button>
+      <button type="button" onclick="showTab(&#39;obs&#39;)" data-tab="obs" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md text-left">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">layers</span><span>OBS Overlay Control</span>
+      </button>
+      <button type="button" onclick="showTab(&#39;announcements&#39;)" data-tab="announcements" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md text-left">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span><span>Announcements</span>
+      </button>
+      <button type="button" onclick="showTab(&#39;reports&#39;)" data-tab="reports" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md text-left">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span><span>Reports</span>
+      </button>
+      <button type="button" onclick="showTab(&#39;settings&#39;)" data-tab="settings" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md text-left">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span><span>Settings</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 p-gutter-md md:p-gutter-xl flex flex-col gap-gutter-xl overflow-x-hidden">
+    <!-- Top Bar -->
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-md border-b border-dark-outline-variant">
+      <div>
+        <h1 id="page-title" class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Organizer Dashboard</h1>
+        <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Surat Esports Arena • Asia/Kolkata (IST) • Supabase/Firebase Adapter Ready</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <button type="button" onclick="exportCSV(&#39;registrations&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-md text-dark-on-surface hover:border-dark-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+          <span>Export CSV</span>
+        </button>
+        <button type="button" onclick="showTab(&#39;tournaments&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-md hover:bg-dark-primary-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+          <span>Create Tournament</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- TAB: DASHBOARD (10 KPIs) -->
+    <section id="tab-dashboard" class="tab-panel flex flex-col gap-gutter-lg">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md">
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md">
+          <span class="font-label text-label-sm text-dark-on-surface-variant block">Total Tournaments</span>
+          <span class="font-headline text-headline-lg text-dark-on-surface tabular-nums">14</span>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md">
+          <span class="font-label text-label-sm text-dark-on-surface-variant block">Registered Players</span>
+          <span class="font-headline text-headline-lg text-dark-primary tabular-nums">1,482</span>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md">
+          <span class="font-label text-label-sm text-dark-on-surface-variant block">Registered Teams</span>
+          <span class="font-headline text-headline-lg text-dark-secondary tabular-nums">348</span>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md">
+          <span class="font-label text-label-sm text-dark-on-surface-variant block">Pending Approvals</span>
+          <span class="font-headline text-headline-lg text-warning tabular-nums">4</span>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md">
+          <span class="font-label text-label-sm text-dark-on-surface-variant block">Approved Rosters</span>
+          <span class="font-headline text-headline-lg text-success tabular-nums">332</span>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md">
+          <span class="font-label text-label-sm text-dark-on-surface-variant block">Available Slots</span>
+          <span class="font-headline text-headline-lg text-dark-on-surface tabular-nums">9</span>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md">
+          <span class="font-label text-label-sm text-dark-on-surface-variant block">Total Prize Money</span>
+          <span class="font-headline text-headline-lg text-dark-tertiary tabular-nums">₹1,25,000</span>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md">
+          <span class="font-label text-label-sm text-dark-on-surface-variant block">Upcoming Matches</span>
+          <span class="font-headline text-headline-lg text-dark-on-surface tabular-nums">6</span>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md">
+          <span class="font-label text-label-sm text-dark-on-surface-variant block">Live Tournaments</span>
+          <span class="font-headline text-headline-lg text-dark-secondary tabular-nums">1</span>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md">
+          <span class="font-label text-label-sm text-dark-on-surface-variant block">Completed Events</span>
+          <span class="font-headline text-headline-lg text-dark-on-surface-variant tabular-nums">10</span>
+        </div>
+      </div>
+
+      <!-- Quick Operations Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-dark-on-surface">Pending Registration Queue</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">Review UIDs and approve squads before Room ID release.</p>
+          <button type="button" onclick="showTab(&#39;registrations&#39;)" class="self-start px-gutter-md py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-md">Review 4 Pending</button>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-dark-on-surface">Tonight’s Group Distribution</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">48 teams split into 4 balanced groups (A, B, C, D — 12 teams each).</p>
+          <button type="button" onclick="showTab(&#39;grouping&#39;)" class="self-start px-gutter-md py-gutter-sm rounded bg-dark-secondary text-dark-on-secondary font-label text-label-md">Manage Groups &amp; Rooms</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: TOURNAMENTS (Create Tournament Form) -->
+    <section id="tab-tournaments" hidden class="tab-panel flex flex-col gap-gutter-lg">
+      <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-dark-on-surface">Create New Tournament</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Tournament Name</span>
+            <input id="new-t-name" type="text" placeholder="e.g. Surat Winter Clash S5" class="px-gutter-md py-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Game &amp; Format</span>
+            <select id="new-t-format" class="px-gutter-md py-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface text-body-md">
+              <option>Free Fire • Squad (48 Teams)</option>
+              <option>Free Fire • Clash Squad (16 Teams)</option>
+              <option>Free Fire • Duo (24 Teams)</option>
+              <option>Free Fire • Solo (48 Players)</option>
+              <option>BGMI • Squad (25 Teams)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Night Slot (Asia/Kolkata IST)</span>
+            <select id="new-t-slot" class="px-gutter-md py-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface text-body-md">
+              <option>8:00 PM – 9:00 PM IST</option>
+              <option>9:00 PM – 10:00 PM IST</option>
+              <option>10:00 PM – 11:00 PM IST</option>
+              <option>11:00 PM – 12:00 AM IST</option>
+              <option>Undecided (TBD by Organizers)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Tournament Date (Optional / TBD)</span>
+            <input id="new-t-date" type="date" class="px-gutter-md py-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Prize Pool (INR)</span>
+            <input id="new-t-prize" type="text" value="₹20,000" class="px-gutter-md py-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Entry Fee</span>
+            <input id="new-t-fee" type="text" value="Free Entry" class="px-gutter-md py-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface text-body-md">
+          </label>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-sm">
+          <span id="create-t-msg" class="font-body text-body-sm text-success" hidden>Tournament added to local demo state. Connect Supabase to persist globally.</span>
+          <button type="button" onclick="createDemoTournament()" class="px-gutter-lg py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-md">Save Tournament</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: REGISTRATIONS -->
+    <section id="tab-registrations" hidden class="tab-panel flex flex-col gap-gutter-md">
+      <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-dark-surface-container-lowest border-b border-dark-outline-variant">
+            <tr>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant">Reg ID</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant">Team / Captain</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant">UID</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant">Payment / UTR</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant">Status</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="reg-table-body" class="divide-y divide-dark-outline-variant"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB: GROUP MANAGEMENT (Configurable Groups, Team Reassignment & Full Match Schedule) -->
+    <section id="tab-grouping" hidden class="tab-panel flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md">
+        <div>
+          <h2 class="font-headline text-headline-sm text-dark-on-surface">Dynamic Group &amp; Team Manager</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">Adjust total groups, shuffle teams evenly, or move any squad to another group.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <label class="flex items-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Total Groups</span>
+            <select id="group-count-select" onchange="rebuildGroups()" class="px-gutter-sm py-gutter-xs min-h-10 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono text-mono-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+              <option value="2">2 Groups (A–B)</option>
+              <option value="3">3 Groups (A–C)</option>
+              <option value="4" selected>4 Groups (A–D)</option>
+              <option value="6">6 Groups (A–F)</option>
+              <option value="8">8 Groups (A–H)</option>
+            </select>
+          </label>
+          <button type="button" onclick="shuffleGroups()" class="px-gutter-md py-gutter-sm min-h-10 rounded bg-dark-secondary text-dark-on-secondary font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">Random Shuffle &amp; Balance</button>
+        </div>
+      </div>
+
+      <div id="groups-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md"></div>
+
+      <!-- Full Match Schedule Builder -->
+      <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-dark-outline-variant pb-gutter-sm">
+          <div>
+            <h3 class="font-headline text-headline-sm text-dark-on-surface">Full Tournament Match Schedule (IST)</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Auto-generated from your active groups. Edit maps, night slots, or add Finals / Semi-Finals.</p>
+          </div>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" onclick="generateFullSchedule()" class="px-gutter-md py-gutter-sm min-h-10 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md hover:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">Auto-Build from Groups</button>
+            <button type="button" onclick="addScheduleRow()" class="px-gutter-md py-gutter-sm min-h-10 rounded bg-dark-primary text-dark-on-primary font-label text-label-md hover:bg-dark-primary-container focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">+ Add Match / Final</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-dark-surface-container-lowest border-b border-dark-outline-variant">
+              <tr>
+                <th class="px-gutter-sm py-gutter-sm font-label text-label-sm text-dark-on-surface-variant">Match</th>
+                <th class="px-gutter-sm py-gutter-sm font-label text-label-sm text-dark-on-surface-variant">Group / Round</th>
+                <th class="px-gutter-sm py-gutter-sm font-label text-label-sm text-dark-on-surface-variant">Map</th>
+                <th class="px-gutter-sm py-gutter-sm font-label text-label-sm text-dark-on-surface-variant">Night Slot (IST)</th>
+                <th class="px-gutter-sm py-gutter-sm font-label text-label-sm text-dark-on-surface-variant">Status</th>
+                <th class="px-gutter-sm py-gutter-sm font-label text-label-sm text-dark-on-surface-variant text-right">Remove</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-table-body" class="divide-y divide-dark-outline-variant"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: MATCH MANAGEMENT (Room ID & Password Private + Emergency WhatsApp Broadcast) -->
+    <section id="tab-matches" hidden class="tab-panel flex flex-col gap-gutter-lg">
+      <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-sm text-dark-on-surface">Match #1 • Room Credentials</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Set Room ID &amp; Password per group and reveal only when ready.</p>
+          </div>
+          <select id="room-group-select" onchange="updateWaRoomMessage()" class="px-gutter-md py-gutter-sm min-h-10 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <option value="Group A (Bermuda • 9:00 PM IST)">Group A (Bermuda • 9:00 PM IST)</option>
+            <option value="Group B (Purgatory • 9:45 PM IST)">Group B (Purgatory • 9:45 PM IST)</option>
+            <option value="Group C (Kalahari • 10:30 PM IST)">Group C (Kalahari • 10:30 PM IST)</option>
+            <option value="Group D (Bermuda • 11:15 PM IST)">Group D (Bermuda • 11:15 PM IST)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-end">
+          <label class="p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant flex flex-col gap-1">
+            <span class="font-label text-label-sm text-dark-outline">Room ID (Private)</span>
+            <input id="room-id-input" type="password" value="8492014" oninput="updateWaRoomMessage()" class="bg-transparent font-mono text-mono-md text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded">
+          </label>
+          <label class="p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant flex flex-col gap-1">
+            <span class="font-label text-label-sm text-dark-outline">Room Password (Private)</span>
+            <input id="room-pass-input" type="password" value="SEA2026" oninput="updateWaRoomMessage()" class="bg-transparent font-mono text-mono-md text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded">
+          </label>
+          <button type="button" onclick="toggleRoomCreds()" class="w-full px-gutter-md py-gutter-sm min-h-10 rounded bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-md text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">Reveal / Hide Credentials</button>
+        </div>
+      </div>
+
+      <!-- Emergency 1-Click WhatsApp Room Broadcast -->
+      <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-dark-outline-variant pb-gutter-sm">
+          <div>
+            <h3 class="font-headline text-headline-sm text-dark-on-surface">Emergency 1-Click WhatsApp Room Broadcast</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Send Room ID &amp; Password to your WhatsApp Group / Broadcast list or individual captains in one click.</p>
+          </div>
+          <span class="px-gutter-sm py-1 rounded bg-warning/15 text-warning font-label text-label-sm">Emergency Backup</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Ready-to-Send WhatsApp Message</span>
+            <textarea id="wa-room-msg" rows="6" readonly class="w-full p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono text-mono-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"></textarea>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <button type="button" id="copy-wa-btn" onclick="copyWaRoomMessage()" class="px-gutter-md py-gutter-sm min-h-10 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md hover:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">Copy Group Message</button>
+              <a id="wa-group-share" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-10 rounded bg-success text-on-success font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                <span>1-Click Share to WhatsApp Group</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Quick Individual Captain Resend (Approved Squads)</span>
+            <div id="wa-captain-list" class="flex flex-col gap-gutter-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: LIVE LEADERBOARD -->
+    <section id="tab-leaderboard" hidden class="tab-panel flex flex-col gap-gutter-md">
+      <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-dark-surface-container-lowest border-b border-dark-outline-variant">
+            <tr>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant">Rank</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant">Squad</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant text-right">Placement Pts</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant text-right">Eliminations</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant text-right">Total Pts</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant text-right">Quick +1 Elim</th>
+            </tr>
+          </thead>
+          <tbody id="lb-body" class="divide-y divide-dark-outline-variant"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB: OBS OVERLAY CONTROL & STREAMING -->
+    <section id="tab-obs" hidden class="tab-panel flex flex-col gap-gutter-lg">
+      <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-dark-on-surface">OBS Studio Browser Source Overlays (Transparent 16:9)</h2>
+        <p class="font-body text-body-sm text-dark-on-surface-variant">Copy any overlay URL into OBS Studio → Browser Source (1920x1080). Stream keys remain masked and are never exposed publicly.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md font-mono text-mono-sm">
+          <div class="p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant flex justify-between items-center">
+            <span class="text-dark-secondary">/overlay/scoreboard</span><span class="text-dark-outline">1920x1080</span>
+          </div>
+          <div class="p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant flex justify-between items-center">
+            <span class="text-dark-secondary">/overlay/sponsors</span><span class="text-dark-outline">L-Shape / Side</span>
+          </div>
+          <div class="p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant flex justify-between items-center">
+            <span class="text-dark-secondary">/overlay/match-info</span><span class="text-dark-outline">Top Bar</span>
+          </div>
+          <div class="p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant flex justify-between items-center">
+            <span class="text-dark-secondary">/overlay/lower-third</span><span class="text-dark-outline">Bottom Ticker</span>
+          </div>
+          <div class="p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant flex justify-between items-center">
+            <span class="text-dark-secondary">/overlay/live-status</span><span class="text-dark-outline">HUD Badge</span>
+          </div>
+          <div class="p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant flex justify-between items-center">
+            <span class="text-dark-secondary">/overlay/tournament-branding</span><span class="text-dark-outline">Full 16:9</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: SETTINGS (Direct UPI QR Upload & Gateway-Ready Architecture) -->
+    <section id="tab-settings" hidden class="tab-panel flex flex-col gap-gutter-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+        <!-- Direct UPI Configuration Form -->
+        <div class="lg:col-span-2 bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-dark-outline-variant pb-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-dark-on-surface">Direct UPI Payment Setup</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant">Upload your own UPI QR code so squads pay directly with 0% gateway fee—no payment gateway integration required.</p>
+            </div>
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input id="upi-enabled" type="checkbox" checked class="rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+              <span class="font-label text-label-md text-dark-secondary">Direct UPI Active</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Organizer UPI ID (VPA) *</span>
+              <input id="upi-vpa" type="text" value="suratesports@okaxis" placeholder="e.g. yourname@okicici" class="px-gutter-md py-gutter-sm min-h-10 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Payee / Merchant Display Name</span>
+              <input id="upi-payee" type="text" value="SURAT ESPORTS ARENA" class="px-gutter-md py-gutter-sm min-h-10 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs md:col-span-2">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Default Payment Note (Shown in UPI App)</span>
+              <input id="upi-note" type="text" value="SEA Tournament Entry Fee" class="px-gutter-md py-gutter-sm min-h-10 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            </label>
+            <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Upload Custom UPI QR Image (PNG / JPG / WebP)</span>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <input id="upi-qr-file" type="file" accept="image/*" onchange="handleUpiQrUpload(event)" class="block text-body-sm text-dark-on-surface-variant file:mr-3 file:py-2 file:px-4 file:rounded file:border file:border-dark-outline-variant file:bg-dark-surface-container-high file:text-dark-on-surface file:font-label file:text-label-md hover:file:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                <button type="button" onclick="resetUpiQr()" class="px-gutter-md py-gutter-sm min-h-10 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-md hover:text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">Reset Default QR</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant">
+            <span id="upi-save-msg" class="font-body text-body-sm text-success" hidden>Direct UPI QR &amp; VPA saved. Live on Player Registration Step 4.</span>
+            <button type="button" onclick="saveUpiSettings()" class="px-gutter-lg py-gutter-sm min-h-10 rounded bg-dark-primary text-dark-on-primary font-label text-label-md hover:bg-dark-primary-container focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">Save UPI Settings</button>
+          </div>
+        </div>
+
+        <!-- Live QR Preview & Future Gateway Card -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col items-center text-center gap-gutter-sm">
+            <span class="font-label text-label-sm text-dark-secondary uppercase tracking-wider">Player Checkout Preview</span>
+            <div class="p-3 rounded-md bg-dark-on-surface border border-dark-outline-variant">
+              <img id="upi-qr-preview-img" alt="Uploaded UPI QR Code" hidden class="w-40 h-40 object-contain">
+              <svg id="upi-qr-preview-svg" class="w-40 h-40" viewBox="0 0 29 29" aria-label="Default UPI QR Code">
+                <rect width="29" height="29" fill="#E2E2E9"></rect>
+                <path d="M2 2h7v7H2zM3 3v5h5V3zM4 4h3v3H4zM20 2h7v7h-7zM21 3v5h5V3zM22 4h3v3h-3zM2 20h7v7H2zM3 21v5h5v-5zM4 22h3v3H4zM11 3h2v2h-2zM15 3h3v2h-3zM11 7h4v2h-4zM17 7h2v4h-2zM3 11h4v2H3zM9 11h6v2H9zM19 11h4v2h-4zM25 11h2v4h-2zM5 14h2v4H5zM11 15h4v4h-4zM17 15h6v2h-6zM11 21h2v4h-2zM15 20h4v2h-4zM21 20h4v4h-4zM17 24h2v3h-2zM24 25h3v2h-3z" fill="#111318"></path>
+              </svg>
+            </div>
+            <span id="upi-preview-payee" class="font-headline text-headline-sm text-dark-on-surface">SURAT ESPORTS ARENA</span>
+            <span id="upi-preview-vpa" class="font-mono text-mono-sm text-dark-primary">suratesports@okaxis</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant">Supports GPay, PhonePe, Paytm &amp; BHIM</span>
+          </div>
+
+          <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-dark-on-surface">Future Gateway Adapter</span>
+              <span class="px-2 py-0.5 rounded bg-dark-secondary/15 text-dark-secondary font-mono text-mono-sm">Modular</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">When you scale to automated payouts, plug in Razorpay, Cashfree, or PhonePe PG via <span class="font-mono text-dark-on-surface">paymentAdapter.ts</span> without changing tournament forms.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fallback Generic Panel for Remaining Tabs -->
+    <section id="tab-generic" hidden class="tab-panel bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+      <h2 id="generic-title" class="font-headline text-headline-md text-dark-on-surface">Module Ready</h2>
+      <p id="generic-desc" class="font-body text-body-md text-dark-on-surface-variant">Configured for Surat Esports Arena. Connect Supabase/Firebase credentials in Settings to sync live records.</p>
+    </section>
+  </main>
+
+  <script>
+    const registrations = [
+      { id: 'SEA-FF-0488', team: 'Surat Strikers (Aarav)', uid: '2489103456', fee: '₹100', utr: '432910847512', status: 'Pending' },
+      { id: 'SEA-FF-0489', team: 'Tapi Titans (Karan)', uid: '3918274650', fee: '₹100', utr: '432910992104', status: 'Pending' },
+      { id: 'SEA-FF-0490', team: 'Adajan Apex (Rohan)', uid: '5541209876', fee: 'Free', utr: '—', status: 'Approved' },
+      { id: 'SEA-FF-0491', team: 'Vesu Vipers (Meet)', uid: '7782341902', fee: '₹100', utr: '432911203948', status: 'Pending' }
+    ];
+
+    let customQrDataUrl = '';
+
+    const lbTeams = [
+      { name: 'Surat Strikers', place: 36, elims: 28 },
+      { name: 'Tapi Titans', place: 30, elims: 24 },
+      { name: 'Adajan Apex', place: 24, elims: 21 },
+      { name: 'Vesu Vipers', place: 18, elims: 15 }
+    ];
+
+    let credsVisible = false;
+
+    function toggleMobileNav() {
+      document.getElementById('admin-nav').classList.toggle('hidden');
+      document.getElementById('admin-nav').classList.toggle('flex');
+    }
+
+    function switchRole() {
+      const val = document.getElementById('role-select').value;
+      const badge = document.getElementById('role-badge');
+      if (val === 'main') {
+        badge.textContent = 'Full Permissions (Main Organizer)';
+        badge.className = 'inline-block mt-2 font-mono text-mono-sm text-success';
+      } else {
+        badge.textContent = 'Operations & Match Access (Co-Organizer)';
+        badge.className = 'inline-block mt-2 font-mono text-mono-sm text-dark-secondary';
+      }
+    }
+
+    function showTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.hidden = true);
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        if (b.dataset.tab === tab) {
+          b.className = 'nav-btn flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-dark-primary/15 text-dark-primary font-label text-label-md text-left';
+        } else {
+          b.className = 'nav-btn flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md text-left';
+        }
+      });
+
+      const direct = document.getElementById('tab-' + tab);
+      if (direct) {
+        direct.hidden = false;
+      } else {
+        document.getElementById('tab-generic').hidden = false;
+        document.getElementById('generic-title').textContent = tab.charAt(0).toUpperCase() + tab.slice(1) + ' Management';
+      }
+      document.getElementById('page-title').textContent = tab === 'dashboard' ? 'Organizer Dashboard' : tab.charAt(0).toUpperCase() + tab.slice(1);
+    }
+
+    function renderRegistrations() {
+      const body = document.getElementById('reg-table-body');
+      body.innerHTML = registrations.map((r, i) => `
+        <tr>
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-primary">${r.id}</td>
+          <td class="px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface">${r.team}</td>
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant">${r.uid}</td>
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-secondary tabular-nums">${r.fee === 'Free' ? '<span class="text-dark-on-surface-variant">Free Entry</span>' : r.fee + ' • ' + r.utr}</td>
+          <td class="px-gutter-md py-gutter-sm font-label text-label-sm">${r.status}</td>
+          <td class="px-gutter-md py-gutter-sm text-right space-x-2">
+            <button type="button" onclick="setRegStatus(${i}, 'Approved')" class="px-2 py-1 rounded bg-success/20 text-success font-label text-label-sm">Approve</button>
+            <button type="button" onclick="setRegStatus(${i}, 'Waitlisted')" class="px-2 py-1 rounded bg-warning/20 text-warning font-label text-label-sm">Waitlist</button>
+            <button type="button" onclick="setRegStatus(${i}, 'Rejected')" class="px-2 py-1 rounded bg-dark-error/20 text-dark-error font-label text-label-sm">Reject</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function setRegStatus(idx, st) {
+      registrations[idx].status = st;
+      renderRegistrations();
+    }
+
+    const groupLetters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+    const groupSquads = [
+      { name: 'Surat Strikers', group: 0 },
+      { name: 'Tapi Titans', group: 0 },
+      { name: 'Adajan Apex', group: 0 },
+      { name: 'Vesu Vipers', group: 1 },
+      { name: 'Varachha Wolves', group: 1 },
+      { name: 'Katargam Kings', group: 1 },
+      { name: 'Piplod Phantoms', group: 2 },
+      { name: 'Rander Raiders', group: 2 },
+      { name: 'Athwa Aces', group: 2 },
+      { name: 'Udhna United', group: 3 },
+      { name: 'Dumas Dragons', group: 3 },
+      { name: 'Citylight Strikers', group: 3 }
+    ];
+
+    let matchSchedule = [];
+
+    function getGroupCount() {
+      const sel = document.getElementById('group-count-select');
+      return sel ? parseInt(sel.value, 10) || 4 : 4;
+    }
+
+    function rebuildGroups() {
+      const count = getGroupCount();
+      groupSquads.forEach((s, i) => {
+        if (s.group >= count) s.group = i % count;
+      });
+      renderGroups();
+      generateFullSchedule();
+    }
+
+    function shuffleGroups() {
+      const count = getGroupCount();
+      const indices = groupSquads.map((_, i) => i);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      indices.forEach((sqIdx, order) => {
+        groupSquads[sqIdx].group = order % count;
+      });
+      renderGroups();
+    }
+
+    function moveSquadGroup(squadIdx, newGroupIdx) {
+      groupSquads[squadIdx].group = parseInt(newGroupIdx, 10);
+      renderGroups();
+    }
+
+    function renderGroups() {
+      const count = getGroupCount();
+      const grid = document.getElementById('groups-grid');
+      const cards = [];
+
+      for (let g = 0; g < count; g++) {
+        const members = groupSquads
+          .map((s, idx) => ({ ...s, idx }))
+          .filter(s => s.group === g);
+
+        const rows = members.length
+          ? members.map(m => `
+              <div class="flex items-center justify-between gap-2 py-1.5 border-b border-dark-outline-variant/60 last:border-b-0">
+                <span class="font-body text-body-sm text-dark-on-surface truncate">${m.name}</span>
+                <select aria-label="Move ${m.name} to group" onchange="moveSquadGroup(${m.idx}, this.value)" class="px-1.5 py-0.5 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-secondary font-mono text-mono-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                  ${Array.from({ length: count }, (_, opt) => `<option value="${opt}" ${opt === g ? 'selected' : ''}>Grp ${groupLetters[opt]}</option>`).join('')}
+                </select>
+              </div>
+            `).join('')
+          : '<p class="font-body text-body-sm text-dark-on-surface-variant py-2">No squads assigned yet.</p>';
+
+        cards.push(`
+          <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex justify-between items-center border-b border-dark-outline-variant pb-2">
+              <span class="font-headline text-headline-sm text-dark-primary">Group ${groupLetters[g]}</span>
+              <span class="font-mono text-mono-sm text-dark-secondary tabular-nums">${members.length} Squads</span>
+            </div>
+            <div class="flex flex-col">${rows}</div>
+          </div>
+        `);
+      }
+
+      grid.innerHTML = cards.join('');
+    }
+
+    function generateFullSchedule() {
+      const count = getGroupCount();
+      const maps = ['Bermuda', 'Purgatory', 'Kalahari', 'Alpine'];
+      const slots = ['8:00 PM IST', '8:45 PM IST', '9:30 PM IST', '10:15 PM IST', '11:00 PM IST', '11:45 PM IST', '8:00 PM IST (Day 2)', '8:45 PM IST (Day 2)'];
+      matchSchedule = [];
+      for (let g = 0; g < count; g++) {
+        matchSchedule.push({
+          round: `Group ${groupLetters[g]} Qualifiers`,
+          map: maps[g % maps.length],
+          slot: slots[g % slots.length],
+          status: g === 0 ? 'Live' : 'Scheduled'
+        });
+      }
+      matchSchedule.push({
+        round: 'Grand Finals (Top 12)',
+        map: 'Bermuda',
+        slot: '9:30 PM IST (Finals)',
+        status: 'Scheduled'
+      });
+      renderSchedule();
+    }
+
+    function addScheduleRow() {
+      matchSchedule.push({
+        round: `Custom Match #${matchSchedule.length + 1}`,
+        map: 'Purgatory',
+        slot: '10:00 PM IST',
+        status: 'Scheduled'
+      });
+      renderSchedule();
+    }
+
+    function removeScheduleRow(idx) {
+      matchSchedule.splice(idx, 1);
+      renderSchedule();
+    }
+
+    function renderSchedule() {
+      const tbody = document.getElementById('schedule-table-body');
+      tbody.innerHTML = matchSchedule.map((m, i) => `
+        <tr>
+          <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-dark-primary tabular-nums">#0${i + 1}</td>
+          <td class="px-gutter-sm py-gutter-sm">
+            <input type="text" value="${m.round}" onchange="matchSchedule[${i}].round=this.value" class="w-full px-2 py-1 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          </td>
+          <td class="px-gutter-sm py-gutter-sm">
+            <select onchange="matchSchedule[${i}].map=this.value" class="px-2 py-1 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+              ${['Bermuda', 'Purgatory', 'Kalahari', 'Alpine', 'NeXTerra'].map(mp => `<option ${m.map === mp ? 'selected' : ''}>${mp}</option>`).join('')}
+            </select>
+          </td>
+          <td class="px-gutter-sm py-gutter-sm">
+            <input type="text" value="${m.slot}" onchange="matchSchedule[${i}].slot=this.value" class="w-full px-2 py-1 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-secondary font-mono text-mono-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          </td>
+          <td class="px-gutter-sm py-gutter-sm">
+            <select onchange="matchSchedule[${i}].status=this.value" class="px-2 py-1 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-label text-label-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+              ${['Scheduled', 'Live', 'Completed'].map(st => `<option ${m.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </td>
+          <td class="px-gutter-sm py-gutter-sm text-right">
+            <button type="button" onclick="removeScheduleRow(${i})" class="px-2 py-1 rounded bg-dark-error/20 text-dark-error font-label text-label-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">Remove</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleRoomCreds() {
+      credsVisible = !credsVisible;
+      document.getElementById('room-id-input').type = credsVisible ? 'text' : 'password';
+      document.getElementById('room-pass-input').type = credsVisible ? 'text' : 'password';
+    }
+
+    function updateWaRoomMessage() {
+      const grp = document.getElementById('room-group-select').value;
+      const roomId = document.getElementById('room-id-input').value.trim() || 'TBD';
+      const roomPass = document.getElementById('room-pass-input').value.trim() || 'TBD';
+      const msg = [
+        '*SURAT ESPORTS ARENA — ROOM ALERT*',
+        `Match: ${grp}`,
+        `Room ID: ${roomId}`,
+        `Password: ${roomPass}`,
+        'Join your assigned slot 10 mins before start. No emulator/hacks.'
+      ].join('\n');
+
+      document.getElementById('wa-room-msg').value = msg;
+      document.getElementById('wa-group-share').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      renderWaCaptains(msg);
+    }
+
+    function copyWaRoomMessage() {
+      const msg = document.getElementById('wa-room-msg').value;
+      const btn = document.getElementById('copy-wa-btn');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy Group Message'; }, 1800);
+    }
+
+    function renderWaCaptains(msg) {
+      const list = document.getElementById('wa-captain-list');
+      const approved = registrations.filter(r => r.status === 'Approved');
+      if (!approved.length) {
+        list.innerHTML = '<p class="font-body text-body-sm text-dark-on-surface-variant p-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant">No approved squads yet. Approve squads in Registrations tab.</p>';
+        return;
+      }
+      list.innerHTML = approved.map(r => {
+        const phone = r.wa || '919876543210';
+        const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+        return `
+          <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant">
+            <div class="min-w-0">
+              <span class="font-body text-body-md text-dark-on-surface block truncate">${r.team}</span>
+              <span class="font-mono text-mono-sm text-dark-outline">${r.id}</span>
+            </div>
+            <a href="${url}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-gutter-sm py-1.5 rounded bg-success/20 text-success font-label text-label-sm hover:bg-success/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">Send WhatsApp</a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLeaderboard() {
+      lbTeams.sort((a, b) => (b.place + b.elims) - (a.place + a.elims));
+      document.getElementById('lb-body').innerHTML = lbTeams.map((t, i) => `
+        <tr class="${i < 3 ? 'bg-dark-primary/5' : ''}">
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-dark-tertiary tabular-nums">#0${i + 1}</td>
+          <td class="px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface">${t.name}</td>
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-dark-on-surface-variant text-right tabular-nums">${t.place}</td>
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-dark-on-surface-variant text-right tabular-nums">${t.elims}</td>
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-dark-primary text-right tabular-nums">${t.place + t.elims}</td>
+          <td class="px-gutter-md py-gutter-sm text-right">
+            <button type="button" onclick="addElim(${i})" class="px-2 py-1 rounded bg-dark-surface-container-high border border-dark-outline-variant font-mono text-mono-sm text-dark-secondary">+1 Elim</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function addElim(i) {
+      lbTeams[i].elims += 1;
+      renderLeaderboard();
+    }
+
+    function createDemoTournament() {
+      document.getElementById('create-t-msg').hidden = false;
+    }
+
+    function handleUpiQrUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        customQrDataUrl = String(e.target.result || '');
+        updateUpiPreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetUpiQr() {
+      customQrDataUrl = '';
+      const fileInput = document.getElementById('upi-qr-file');
+      if (fileInput) fileInput.value = '';
+      updateUpiPreview();
+      saveUpiSettings();
+    }
+
+    function updateUpiPreview() {
+      const vpa = document.getElementById('upi-vpa').value.trim() || 'suratesports@okaxis';
+      const payee = document.getElementById('upi-payee').value.trim() || 'SURAT ESPORTS ARENA';
+      document.getElementById('upi-preview-vpa').textContent = vpa;
+      document.getElementById('upi-preview-payee').textContent = payee;
+
+      const img = document.getElementById('upi-qr-preview-img');
+      const svg = document.getElementById('upi-qr-preview-svg');
+      if (customQrDataUrl) {
+        img.src = customQrDataUrl;
+        img.hidden = false;
+        svg.style.display = 'none';
+      } else {
+        img.hidden = true;
+        svg.style.display = 'block';
+      }
+    }
+
+    function saveUpiSettings() {
+      const payload = {
+        enabled: document.getElementById('upi-enabled').checked,
+        vpa: document.getElementById('upi-vpa').value.trim() || 'suratesports@okaxis',
+        payee: document.getElementById('upi-payee').value.trim() || 'SURAT ESPORTS ARENA',
+        note: document.getElementById('upi-note').value.trim() || 'SEA Tournament Entry Fee',
+        qrDataUrl: customQrDataUrl
+      };
+      updateUpiPreview();
+      try {
+        localStorage.setItem('sea_upi_settings', JSON.stringify(payload));
+      } catch (err) {
+        // Ignore storage errors in sandboxed iframes
+      }
+      document.getElementById('upi-save-msg').hidden = false;
+    }
+
+    function loadUpiSettings() {
+      try {
+        const raw = localStorage.getItem('sea_upi_settings');
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (typeof data.enabled === 'boolean') document.getElementById('upi-enabled').checked = data.enabled;
+        if (data.vpa) document.getElementById('upi-vpa').value = data.vpa;
+        if (data.payee) document.getElementById('upi-payee').value = data.payee;
+        if (data.note) document.getElementById('upi-note').value = data.note;
+        if (data.qrDataUrl) customQrDataUrl = data.qrDataUrl;
+        updateUpiPreview();
+      } catch (err) {
+        // Ignore storage errors in sandboxed iframes
+      }
+    }
+
+    function exportCSV() {
+      const rows = ['RegID,Team,UID,Fee,PaymentUTR,Status', ...registrations.map(r => `${r.id},"${r.team}",${r.uid},${r.fee},${r.utr},${r.status}`)].join('\n');
+      const blob = new Blob([rows], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'surat-esports-arena-registrations.csv';
+      a.click();
+    }
+
+    renderRegistrations();
+    rebuildGroups();
+    renderLeaderboard();
+    loadUpiSettings();
+    updateWaRoomMessage();
+  </script>
+
+
+</body></html>
